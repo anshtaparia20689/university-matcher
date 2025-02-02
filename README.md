@@ -6,4 +6,13 @@ This project aims to create an application that creates a connection between stu
 The primary users of this application will be college counselors, high school students and univerisites. College counselors can use the tool to provide more informed and personalized advice to students, while students can benefit from a clearer understanding of which universities align with their academic and extracurricular profiles. Additionally, universities can keep changing their requirements and grades for specific degrees which will be available for students. This project is of particular interest to me because I have a friend currently in high school who is struggling to find the right university. By designing this application, I hope to create a program that can assist students, like my friend, in making more informed decisions about their univerisites. 
 
 ## User Stories
+- As a user, I want to be able to **add** a student to the system with their name, academic grades, extracurricular activities name, GPA, location preferences.
+
+- As a user, I want to be able to **add** a university to the system with its degree programs, admission requirements, location, acceptance rate.
+
+- As a user, I want to be able to **view** a list of all students in the system, including their grades, extracurricular activities, and university matches. 
+
+- As a user, I want to be able to **alter** students grades and their location preferences. 
+
+- As a user, I want to be able to **match** students with suitable universities based on their grades, extracurricular activities, and university requirements
 
