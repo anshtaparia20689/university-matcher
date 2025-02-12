@@ -12,24 +12,28 @@ public class Student {
      */
 
     public Student(String name, double grade) {
+        // stub
         
     }
 
     // MODIFIES: this 
     // EFFECTS: Adds an extracurricular to a list of extracurricular
     public void addExtraCurricular() {
+        // stub
 
     }
 
     // MODIFIES: this
     // EFFECTS: Adds an university with a unique name to a list of universities 
     public void addUniversity() {
+        // stub
         
     }
     // REQUIRES: newGrade > 0.0
     // MODIFIES: this 
     // EFFECTS: Changes the grade of the student 
     public void changeGrade(double newGrade) {
+        // stub
         
     }
 
@@ -37,20 +41,19 @@ public class Student {
     // MODIFIES: this 
     // EFFECTS: Changes the testScore of the student 
     public void changeTestScore(int newTestScore) {
+        // stub
         
     }
 
-    // REQUIRES: validProgram has to be true
     // MODIFIES: this 
-    // EFFECTS: sets a program choice 
+    // EFFECTS: sets a program choice that is valid in the university
     public void setProgramChoice(String program) {
+        // stub
 
     }
 
-
-
     // EFFECTS: ensures that the student meets a requirement of a certain program
-    public boolean meetsUniversityRequirements(University university) {
+    public boolean meetsProgramRequirements(Program program) {
         return false; 
 
     }

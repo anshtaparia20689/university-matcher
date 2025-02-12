@@ -17,20 +17,22 @@ public class University {
      // MODIFIES: this
      // EFFECTS: Adds a new course with the given name to the university.
     public void addCourse(String courseName) {
+        // stub
 
     }
 
-
-     // MODIFIES: this
-     // EFFECTS: Sets the admission requirements for the university.
-    public void setRequirements() {
-
+    // REQUIRES: newAdmissionRate has to be > 0 
+    // MODIFIES: this 
+    // EFFECTS: changes the admission rate of a university 
+    public void changeAdmissionRate(double newAdmissionRate) {
+        // stub
+        
     }
 
-
-    // EFFECTS: Returns a list of students who meet the university's admission requirements.
-    public List<Student> getPotentialStudents() {
-        return null; 
+    // EFFECTS: goes through list of program and checks
+    // if there is a valid program based on the given programName 
+    public boolean isThereProgram(String programName) {
+        return false; 
     }
 
     public String getName() {
@@ -41,10 +43,12 @@ public class University {
         return null; 
     }
 
-    public List<Program> getCourses() {
+    public List<Program> getPrograms() {
         return null;
 
     }
+
+
 
 
 
