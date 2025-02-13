@@ -2,11 +2,16 @@ package model;
 
 public class Course {
 
+    private String subject; // Subject of the Course
+    private double grade;  // given grade to that course 
+
     /*
      * REQUIRES: subject has a non-zero length
      * EFFECTS: Creates a course with the given subject.
      */
     public Course(String subject) {
+        this.subject = subject;
+        this.grade = 0.0;
 
     }
 
@@ -14,16 +19,16 @@ public class Course {
     // MODIFIES: this 
     // EFFECTS: Sets the grade for the course.
     public void setGrade(double grade) {
-        // stub
+        this.grade = grade; 
     }
 
 
     public String getSubject() {
-        return null;
+        return subject;
     }
 
-    public int getGrade() {
-        return 0; 
+    public double getGrade() {
+        return grade; 
     }
 
     
