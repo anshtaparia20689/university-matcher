@@ -37,14 +37,6 @@ public class Student {
         
     }
 
-    // REQUIRES: newTestScore > 0
-    // MODIFIES: this 
-    // EFFECTS: Changes the testScore of the student 
-    public void changeTestScore(int newTestScore) {
-        // stub
-        
-    }
-
     // MODIFIES: this 
     // EFFECTS: sets a program choice that is valid in the university
     public void setProgramChoice(String program) {
@@ -58,16 +50,25 @@ public class Student {
 
     }
 
+    // REQUIRES: All course grades to be >= 0.0
+    // MODIFIES: this
+    // EFFECTS: calculates the average grade of all of the students courses 
+    public void calculateGrade() {
+        // stub
+    }
+
+    // REQUIRES: a valid program from the university 
+    // EFFECTS: returns a list of courses needed to enter a given program 
+    public List<Course> coursesRequired(Program program) {
+        return null; 
+    }
+    
     public String getName() {
         return null; 
     }
 
     public double getGrade() {
         return 0.0;
-    }
-
-    public int getTestScore() {
-        return 0; 
     }
     
     public String getLocation() {
@@ -82,6 +83,10 @@ public class Student {
     public List<Extracurricular> getExtraCurricular() {
         return null; 
 
+    }
+
+    public List<Course> getCourses() {
+        return null; 
     }
 
 

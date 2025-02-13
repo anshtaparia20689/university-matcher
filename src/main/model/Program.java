@@ -12,10 +12,10 @@ public class Program {
         
     }
 
-    // REQUIRES: grade and testScore > 0
+    // REQUIRES: grade > 0
     // MODIFIES: this
     // EFFECTS: Sets the admission requirements for the program. 
-     public void setRequirements(double grade, int testScore) {
+     public void setRequirements(double grade) {
         // stub
 
      }
@@ -24,6 +24,13 @@ public class Program {
     // MODIFIES: this
     // EFFECTS: Sets the extracurricular requirements for the program.
      public void setExtracurricularRequirement(String type) {
+        // stub
+     }
+
+
+     // MODIFIES: this
+     // EFFECTS: adds to a list of courses that is needed to enter the program. 
+     public void setCourseRequirements(String subject) {
         // stub
      }
 
@@ -45,6 +52,13 @@ public class Program {
         return false;
     }
 
+    // REQUIRES: courses should not be null 
+    // EFFECTS: returns true if the given student meets the course requirements that is set by
+    // the program, false otherwise. 
+    public boolean meetsRequiredCourses(Student student) {
+        return false; 
+    }
+
     public String getName() {
         return null; 
     }
@@ -53,11 +67,11 @@ public class Program {
         return 0; 
     }
 
-    public int getRequiredTestScore() {
-        return 0; 
+    public University getUniversityName() {
+        return null; 
     }
 
-    public University getUniversityName() {
+    public List<Course> getRequiredCourses() {
         return null; 
     }
 
