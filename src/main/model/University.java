@@ -5,10 +5,10 @@ import java.util.List;
 
 public class University {
 
-    private String name; 
-    private String location;
-    private double AdmissionRate;
-    private List<Program> listofPrograms; 
+    private String name; //name of the university
+    private String location; // location of the university
+    private double AdmissionRate; // how selective is the university
+    private List<Program> listofPrograms; //has the list of programs that the university holds.
 
 
 
