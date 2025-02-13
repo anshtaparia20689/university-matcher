@@ -20,7 +20,7 @@ public class Extracurricular {
 
      // EFFECTS: Returns true if the program is valid, meaning it fits at least one of the 
     //          five categories: Academic, Sports, Arts, Volunteering, or Leadership.
-    public boolean isValidProgram() {
+    public boolean isValidActivity() {
         return false;
     }
 

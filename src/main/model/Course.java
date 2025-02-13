@@ -13,7 +13,7 @@ public class Course {
     // REQUIRES: grade >= 0 
     // MODIFIES: this 
     // EFFECTS: Sets the grade for the course.
-    public void setGrade() {
+    public void setGrade(double grade) {
         // stub
     }
 

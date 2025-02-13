@@ -63,15 +63,15 @@ public class Program {
         return null; 
     }
 
-    public int getRequiredGrade() {
+    public double getRequiredGrade() {
         return 0; 
     }
 
-    public University getUniversityName() {
+    public University getUniversity() {
         return null; 
     }
 
-    public List<Course> getRequiredCourses() {
+    public String getRequiredCourse() {
         return null; 
     }
 
