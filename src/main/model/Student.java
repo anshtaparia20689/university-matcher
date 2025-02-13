@@ -80,12 +80,14 @@ public class Student {
 
     // MODIFIES: this 
     // EFFECTS: sets a program choice that is valid in the university
-    public void setProgramChoice(String program, University university) {
+    public boolean setProgramChoice(String program, University university) {
         Program newProgram = new Program(program, university);
         
         if (university.isThereProgram(program)) {
             this.setProgram = newProgram;
+            return true; 
         }
+        return false; 
 
     }
     // REQUIRES: program is already a valid program; 
