@@ -1,9 +1,6 @@
 package model;
 
-<<<<<<< HEAD
-=======
 import java.util.ArrayList;
->>>>>>> a3bdff1 (Added Tests for Student Class)
 import java.util.List;
 
 public class Program {
@@ -12,83 +9,66 @@ public class Program {
     private University university; 
     private double grade; 
     private String activityType; 
-<<<<<<< HEAD
-    private String courseRequirement; 
-=======
     private List<Course> courseRequirement; 
->>>>>>> a3bdff1 (Added Tests for Student Class)
 
-    /* 
-     * REQUIRES: programName has a non-zero length, university is not null
-     * EFFECTS: Creates a program with the given name associated with the specified university.
-    */
-
+    // REQUIRES: programName has a non-zero length, university is not null
+    // EFFECTS: Creates a program with the given name associated with the specified university.
     public Program(String programName, University university) {
         this.programName = programName; 
         this.university = university; 
         this.grade = 0.0;
-<<<<<<< HEAD
-=======
-        this.courseRequirement = new ArrayList<Course>();
->>>>>>> a3bdff1 (Added Tests for Student Class)
-        
+        this.courseRequirement = new ArrayList<>();
     }
 
     // REQUIRES: grade > 0
     // MODIFIES: this
     // EFFECTS: Sets the admission requirements for the program. 
-     public void setRequirements(double grade) {
+    public void setRequirements(double grade) {
         this.grade = grade;
-
-     }
+    }
 
     // REQUIRES: a valid program type
     // MODIFIES: this
     // EFFECTS: Sets the extracurricular requirements for the program.
-     public void setExtracurricularRequirement(String type) {
+    public void setExtracurricularRequirement(String type) {
         this.activityType = type; 
-     }
+    }
 
-
-     // MODIFIES: this
-     // EFFECTS: adds to a list of courses that is needed to enter the program. 
-<<<<<<< HEAD
-     public void setCourseRequirements(String subject) {
-        this.courseRequirement = subject; 
-=======
-     public boolean setCourseRequirements(String subject) {
-        Course newCourse = new Course(subject); 
-        if (!(courseRequirement.contains(newCourse))) {
-            courseRequirement.add(newCourse); 
-            return true; 
+    // MODIFIES: this
+    // EFFECTS: Adds a course to the list of required courses for the program if not already present.
+    public boolean setCourseRequirements(String subject) {
+        for (Course course : courseRequirement) {
+            if (course.getSubject().equals(subject)) {
+                return false; 
+            }
         }
-        return false; 
->>>>>>> a3bdff1 (Added Tests for Student Class)
-     }
+        Course newCourse = new Course(subject);
+        courseRequirement.add(newCourse);
+        return true;
+    }
 
+    // EFFECTS: Returns the name of the program.
     public String getName() {
         return programName; 
     }
 
+    // EFFECTS: Returns the required grade for admission into the program.
     public double getRequiredGrade() {
         return grade; 
     }
 
+    // EFFECTS: Returns the university that offers this program.
     public University getUniversity() {
         return university; 
     }
 
+    // EFFECTS: Returns the required extracurricular activity type.
     public String getRequiredCourse() {
         return activityType; 
     }
 
-<<<<<<< HEAD
-    public String getCourseRequirement() {
-        return courseRequirement;
-=======
+    // EFFECTS: Returns a list of courses required for this program.
     public List<Course> getRequiredCourses() {
         return new ArrayList<>(courseRequirement);  
->>>>>>> a3bdff1 (Added Tests for Student Class)
     }
-
 }
