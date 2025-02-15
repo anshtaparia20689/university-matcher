@@ -29,6 +29,7 @@ public class University {
      // MODIFIES: this
      // EFFECTS: Adds a new course with the given name to the university. 
      // Has to be unique.
+<<<<<<< HEAD
     public boolean addProgram(String programName) {
         for (Program program : listofPrograms) {
             if (!(program.getName().equals(programName))) {
@@ -42,6 +43,20 @@ public class University {
         
 
     }
+=======
+     public boolean addProgram(String programName) {
+        for (Program program : listofPrograms) {
+            if (program.getName().equals(programName)) {
+                return false; 
+            }
+        }
+    
+        Program newProgram = new Program(programName, this);
+        listofPrograms.add(newProgram);
+        return true;
+    }
+    
+>>>>>>> a3bdff1 (Added Tests for Student Class)
 
     // REQUIRES: newAdmissionRate has to be > 0 
     // MODIFIES: this 

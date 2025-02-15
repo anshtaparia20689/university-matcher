@@ -23,7 +23,11 @@ public class Student {
 
     public Student(String name) {
         this.name = name; 
+<<<<<<< HEAD
         this.grade = 0;
+=======
+        this.grade = 0.0;
+>>>>>>> a3bdff1 (Added Tests for Student Class)
         this.setProgram = null;  
         listofCourses = new ArrayList<Course>();
         listofUniversities = new ArrayList<University>();
@@ -43,6 +47,7 @@ public class Student {
     
     }
 
+<<<<<<< HEAD
     // MODIFIES: this
     // EFFECTS: Adds an university with a unique name to a list of universities 
     public boolean addUniversity(University newUniversity) {
@@ -70,6 +75,62 @@ public class Student {
         return false; 
         
     }
+=======
+
+
+    // MODIFIES: this
+    // EFFECTS: Adds an university with a unique name to a list of universities 
+    public boolean addUniversity(University newUniversity) {
+        if (!listofUniversities.contains(newUniversity)) { 
+            listofUniversities.add(newUniversity);
+            return true;
+        }
+        return false;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Deletes a university of the list
+    public boolean deleteUniversity(University deleteUniversity) {
+        if (listofUniversities.contains(deleteUniversity)) { 
+            listofUniversities.remove(deleteUniversity);
+            return true;
+        }
+        return false;
+    }
+
+
+    // MODIFIES: this
+    // EFFECTS: Adds an university with a unique name to a list of universities 
+    public boolean addCourse(String subject, double grade) {
+        for (Course course : listofCourses) {
+            if (course.getSubject().equals(subject)) {
+                return false; 
+            }
+        }
+    
+        Course newCourse = new Course(subject);
+        newCourse.setGrade(grade);
+        listofCourses.add(newCourse);
+        return true;
+    }
+
+    
+    // MODIFIES: this 
+    // EFFECTS: Drops a course from the listofCourses that the student is taking
+    public boolean dropCourse(String droppedSubject) {
+        for (Course course : listofCourses) {
+            String courseName = course.getSubject();
+
+            if (courseName.equals(droppedSubject)) {
+                listofCourses.remove(course); 
+                return true; 
+            }
+
+    }
+    return false; 
+}
+
+>>>>>>> a3bdff1 (Added Tests for Student Class)
     // REQUIRES: newGrade > 0.0
     // MODIFIES: this 
     // EFFECTS: Changes the grade of the student 
@@ -93,6 +154,7 @@ public class Student {
     // REQUIRES: program is already a valid program; 
     // EFFECTS: ensures that the student meets a requirement of a certain program
     public boolean meetsProgramRequirements(Program program) {
+<<<<<<< HEAD
         boolean courseFullfilled = false; 
         for (Course course : listofCourses) {
             if (course.getSubject() == program.getRequiredCourse()) {
@@ -123,12 +185,65 @@ public class Student {
         }
         average = (total/count);
         this.grade = average; 
+=======
+        List<Course> requiredCourses = program.getRequiredCourses();
+        for (Course requiredCourse : requiredCourses) {
+            boolean hasCourse = false;
+            for (Course studentCourse : listofCourses) {
+                if (studentCourse.getSubject().equals(requiredCourse.getSubject())) {
+                    hasCourse = true;
+                    break;
+                }
+            }
+            if (!hasCourse) {
+                return false; 
+            }
+        }
+        double averageGrade = this.calculateGrade();
+        return (averageGrade >= program.getRequiredGrade());
+    }
+
+
+    // REQUIRES: All course grades to be >= 0.0
+    // MODIFIES: this
+    // EFFECTS: calculates the average grade of all of the students courses 
+    public double calculateGrade() {
+        double total = 0.0; 
+        int count = 0; 
+        double averageGrade = 0; 
+        for (Course course : listofCourses) {
+            total += course.getGrade();
+            count++;
+        }
+        averageGrade = (total/count); 
+        this.grade = averageGrade; 
+        return averageGrade;
+>>>>>>> a3bdff1 (Added Tests for Student Class)
     }
 
     // REQUIRES: a valid program from the university 
     // EFFECTS: returns a list of courses needed to enter a given program 
     public List<Course> coursesRequired(Program program) {
+<<<<<<< HEAD
         return null; 
+=======
+        List<Course> requiredCourses = program.getRequiredCourses();
+        List<Course> missingCourses = new ArrayList<>();
+    
+        for (Course requiredCourse : requiredCourses) {
+            boolean hasCourse = false;
+            for (Course studentCourse : listofCourses) {
+                if (studentCourse.getSubject().equals(requiredCourse.getSubject())) {
+                    hasCourse = true;
+                    break;
+                }
+            }
+            if (!hasCourse) {
+                missingCourses.add(requiredCourse);
+            }
+        }
+        return missingCourses;
+>>>>>>> a3bdff1 (Added Tests for Student Class)
     }
     
     public String getName() {
