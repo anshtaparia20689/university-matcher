@@ -13,8 +13,6 @@ public class StudentTest {
     private Student student2;
     private University testUniversity;
     private University testUniversity2;
-    private Course testCourse;
-    private Course testCourse2;
     private Program testProgram;
     private Program testProgram2;
 
@@ -24,8 +22,6 @@ public class StudentTest {
         student2 = new Student("Josh");
         testUniversity = new University("UBC", "Vancouver");
         testUniversity2 = new University("UOFT", "Toronto");
-        testCourse = new Course("Math");
-        testCourse2 = new Course("Physics");
         testProgram = new Program("Computer Science", testUniversity);
         testProgram2 = new Program("Arts", testUniversity2);
     }
@@ -38,6 +34,7 @@ public class StudentTest {
         assertEquals(0, student.getExtraCurricular().size());
         assertEquals(0, student.getUniversities().size());
         assertEquals(0, student.getCourses().size());
+        assertEquals(0.0, student.calculateGrade(), 0);
     }
 
     @Test 

@@ -5,71 +5,60 @@ import java.util.List;
 
 public class University {
 
-    private String name; //name of the university
-    private String location; // location of the university
-    private double AdmissionRate; // how selective is the university
-    private List<Program> listofPrograms; //has the list of programs that the university holds.
+    private String name; // Name of the university
+    private String location; // Location of the university
+    private double admissionRate; // How selective the university is
+    private List<Program> listOfPrograms; // List of programs that the university offers
 
-
-
-    /*
-     * REQUIRES: name and location have non-zero length
-     * EFFECTS: Creates a university with the given name and location.
-     */
+    // REQUIRES: name and location have non-zero length
+    // EFFECTS: Creates a university with the given name and location.
     public University(String name, String location) {
         this.name = name; 
         this.location = location;
-        this.AdmissionRate = 0.0; 
-        listofPrograms = new ArrayList<Program>(); 
-
+        this.admissionRate = 0.0; 
+        listOfPrograms = new ArrayList<>();
     }
 
-
-     // REQUIRES: courseName has a non-zero length
-     // MODIFIES: this
-     // EFFECTS: Adds a new course with the given name to the university. 
-     // Has to be unique.
-<<<<<<< HEAD
+    // REQUIRES: programName has a non-zero length
+    // MODIFIES: this
+    // EFFECTS: Adds a new program with the given name to the university. 
+    //          The program must be unique (not already in the list).
     public boolean addProgram(String programName) {
-        for (Program program : listofPrograms) {
-            if (!(program.getName().equals(programName))) {
-                University university = new University(this.name, this.location);
-                Program newProgram = new Program(programName, university);
-                listofPrograms.add(newProgram);
-                return true; 
-            }
-        }
-        return false; 
-        
-
-    }
-=======
-     public boolean addProgram(String programName) {
-        for (Program program : listofPrograms) {
+        for (Program program : listOfPrograms) {
             if (program.getName().equals(programName)) {
                 return false; 
             }
         }
-    
         Program newProgram = new Program(programName, this);
-        listofPrograms.add(newProgram);
+        listOfPrograms.add(newProgram);
         return true;
     }
-    
->>>>>>> a3bdff1 (Added Tests for Student Class)
 
-    // REQUIRES: newAdmissionRate has to be > 0 
-    // MODIFIES: this 
-    // EFFECTS: changes the admission rate of a university 
-    public void changeAdmissionRate(double newAdmissionRate) {
-        this.AdmissionRate = newAdmissionRate; 
-        
+    // MODIFIES: this
+    // EFFECTS: Removes a program from the university if it exists.
+    public boolean removeProgram(String programName) {
+        if (listOfPrograms.size() == 0) {
+            return false; 
+        }
+        for (Program program : listOfPrograms) {
+            if (program.getName().equals(programName)) {
+                listOfPrograms.remove(program);
+                return true;
+            }
+        }
+        return false;
     }
 
-    // EFFECTS: goes through list of program and checks
-    // if there is a valid program based on the given programName 
+    // REQUIRES: newAdmissionRate > 0 
+    // MODIFIES: this 
+    // EFFECTS: Changes the admission rate of the university.
+    public void changeAdmissionRate(double newAdmissionRate) {
+        this.admissionRate = newAdmissionRate; 
+    }
+
+    // EFFECTS: Checks if a program with the given name exists in the university.
     public boolean isThereProgram(String programName) {
-        for (Program program : listofPrograms) {
+        for (Program program : listOfPrograms) {
             if (program.getName().equals(programName)) {
                 return true; 
             }
@@ -77,27 +66,23 @@ public class University {
         return false;  
     }
 
+    // EFFECTS: Returns the name of the university.
     public String getName() {
         return name; 
     }
 
+    // EFFECTS: Returns the location of the university.
     public String getLocation() {
         return location;  
     }
 
+    // EFFECTS: Returns the list of programs offered by the university.
     public List<Program> getPrograms() {
-        return new ArrayList<>(listofPrograms);
-
+        return new ArrayList<>(listOfPrograms);
     }
 
+    // EFFECTS: Returns the admission rate of the university.
     public double getAdmissionRate() {
-        return AdmissionRate;
+        return admissionRate;
     }
-
-
-
-
-
-
-
 }
