@@ -47,6 +47,26 @@ public class Program {
         return true;
     }
 
+    // EFFECTS: Returns the extracurricular score of the given student based on their activities. 
+    // One point for generic activity, two points if it matches the program's desired activity
+    public int getExtraCurricularScore(Student student) {
+        int total = 0; 
+        for (Extracurricular extracurricular : student.getExtraCurricular()) {
+            // if (!(extracurricular.isValidActivity())) {
+            //     total += 0; 
+            // }
+            if (extracurricular.getType().equals(activityType)) {
+                total += 2;
+            }
+            else {
+                total += 1; 
+            }    
+        }
+        return total; 
+        
+
+     }
+
     // EFFECTS: Returns the name of the program.
     public String getName() {
         return programName; 
@@ -63,7 +83,7 @@ public class Program {
     }
 
     // EFFECTS: Returns the required extracurricular activity type.
-    public String getRequiredCourse() {
+    public String getRequiredActivityType() {
         return activityType; 
     }
 

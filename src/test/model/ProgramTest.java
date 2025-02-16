@@ -38,10 +38,10 @@ public class ProgramTest {
     @Test
     void testSetExtracurricularRequirement() {
         program.setExtracurricularRequirement("Sports");
-        assertEquals("Sports", program.getRequiredCourse());
+        assertEquals("Sports", program.getRequiredActivityType());
 
         program.setExtracurricularRequirement("Arts");
-        assertEquals("Arts", program.getRequiredCourse());
+        assertEquals("Arts", program.getRequiredActivityType());
     }
 
     @Test
@@ -56,6 +56,34 @@ public class ProgramTest {
         assertTrue(program.setCourseRequirements("Physics"));
         assertEquals(2, program.getRequiredCourses().size());
         assertEquals("Physics", program.getRequiredCourses().get(1).getSubject());
+    }
+
+    @Test
+    void testGetExtraCurricularScore() {
+        program.setExtracurricularRequirement("Academic");
+        Student student = new Student("Ansh"); 
+        student.addExtraCurricular("Basketball", "Sports");
+        student.addExtraCurricular("Choir", "Arts");
+        student.addExtraCurricular("Math Club", "Academic");
+        student.addExtraCurricular("Gaming", "Entertainment");
+        assertEquals(4, program.getExtraCurricularScore(student));
+        student.addExtraCurricular("Hackathon", "Academic");
+        assertEquals(6, program.getExtraCurricularScore(student));
+        student.addExtraCurricular("Gaming", "Entertainment");
+
+        
+        
+    }
+
+    @Test
+    void testCalculateExtracurricularScoreAllInvalid() {
+        program.setExtracurricularRequirement("Sports"); 
+        Student student = new Student("Ansh"); 
+        student.addExtraCurricular("Gaming", "Entertainment"); 
+        student.addExtraCurricular("Watching TV", "Entertainment"); 
+        
+
+        assertEquals(0, program.getExtraCurricularScore(student));
     }
 
     @Test
