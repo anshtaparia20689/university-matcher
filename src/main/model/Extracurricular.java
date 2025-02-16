@@ -1,6 +1,6 @@
 package model;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Extracurricular {
@@ -8,6 +8,9 @@ public class Extracurricular {
     private String name; // Name of Activity
     private String type; // The type of activity is it
     private int hours; // number of hours partipacted in the activity
+    private static final List<String> validActivites = Arrays.asList(
+    "Academic", "Sports", "Arts", "Volunteering", "Leadership" // VALID ACTIVITES 
+);
 
     /*
      * REQUIRES: Name and type has to be a non-zero length
@@ -31,21 +34,8 @@ public class Extracurricular {
      // EFFECTS: Returns true if the program is valid, meaning it fits at least one of the 
     //          five categories: Academic, Sports, Arts, Volunteering, or Leadership.
     public boolean isValidActivity() {
-        List<String> validActivites = new ArrayList<String>();
-        validActivites.add("Academic");
-        validActivites.add("Sports"); 
-        validActivites.add("Arts");  
-        validActivites.add("Volunteering");
-        validActivites.add("Leadership");
-
-        for (String activites : validActivites) {
-            if (activites.equals(type)) {
-                return true;
-            }
-        }
-        return false; 
+        return validActivites.contains(type);
     }
-
 
     public String getName() {
         return name; 

@@ -20,6 +20,7 @@ public class ExtracurricularTest {
         assertEquals("Sports", extracurricular.getType());
         assertEquals(0, extracurricular.getHours());
     }
+    
 
     @Test
     void testAddHours() {
