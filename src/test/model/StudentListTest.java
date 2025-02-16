@@ -77,9 +77,9 @@ public class StudentListTest {
     
         List<Student> potentialStudents = studentList.getStudentsMeetingProgramRequirements(program);
         assertEquals(1, potentialStudents.size());
-        assertEquals("Ansh", potentialStudents.get(0).getName());
+        assertEquals(student1.getName(), potentialStudents.get(0).getName());
 
-        Program newProgram = new Program("Arts", university);
+        
     }
 
     @Test
