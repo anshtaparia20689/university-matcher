@@ -49,6 +49,17 @@ public class University {
         return false;
     }
 
+    // EFFECTS : Returns a specific program in the unversity; 
+    //           otherwise null 
+    public Program getProgramByName(String programName) {
+        for (Program program : listOfPrograms) { 
+            if (program.getName().equalsIgnoreCase(programName)) {
+                return program;
+            }
+        }
+        return null; 
+    }
+
     // REQUIRES: newAdmissionRate > 0 
     // MODIFIES: this 
     // EFFECTS: Changes the admission rate of the university.
