@@ -38,7 +38,7 @@ public class Student {
     // MODIFIES: this
     // EFFECTS: Adds a university with a unique name to the list of universities
     public boolean addUniversity(University newUniversity) {
-        if (!listofUniversities.contains(newUniversity)) { 
+        if (!listofUniversities.contains(newUniversity)) {
             listofUniversities.add(newUniversity);
             return true;
         }
@@ -103,23 +103,19 @@ public class Student {
 
     // REQUIRES: program is already a valid program
     // EFFECTS: Checks if the student meets the requirements of a given program
-    public boolean meetsProgramRequirements(Program program) {
-        List<Course> requiredCourses = program.getRequiredCourses();
-        for (Course requiredCourse : requiredCourses) {
-            boolean hasCourse = false;
-            for (Course studentCourse : listofCourses) {
-                if (studentCourse.getSubject().equals(requiredCourse.getSubject())) {
-                    hasCourse = true;
-                    break;
-                }
-            }
-            if (!hasCourse) {
-                return false; 
-            }
-        }
-        double averageGrade = this.calculateGrade();
-        return (averageGrade >= program.getRequiredGrade());
+public boolean meetsProgramRequirements(Program program) {
+    if (this.grade < program.getRequiredGrade()) {
+        return false; 
     }
+
+    for (Course requiredCourse : program.getRequiredCourses()) {
+        if (!this.listofCourses.contains(requiredCourse)) {
+            return false; 
+        }
+    }
+
+    return true; 
+}
 
     // REQUIRES: All course grades >= 0.0
     // MODIFIES: this
