@@ -15,7 +15,10 @@ public class CollegeStudentApp {
         scanner = new Scanner(System.in);
         listofUniversities = new ArrayList<>();
     }
+    
+
     // EFFECTS: Runs the main application loop with menu options.
+    @SuppressWarnings("methodlength")
     public void start() {
         System.out.println("Welcome, College Counselor!");
         boolean running = true;
@@ -61,6 +64,7 @@ public class CollegeStudentApp {
 
     // MODIFIES: this
     // EFFECTS: Adds a student and allows assigning universities.
+    @SuppressWarnings("methodlength")
     private void addStudent() {
         System.out.print("Enter the student's name: ");
         String name = scanner.nextLine();
@@ -105,6 +109,7 @@ public class CollegeStudentApp {
     }
 
     // EFFECTS: Displays menu options for editing a student record.
+    @SuppressWarnings("methodlength")
     private void editStudent() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("1. Add Courses to a Student");
@@ -114,75 +119,95 @@ public class CollegeStudentApp {
         System.out.println("5. Exit");
         System.out.print("Enter your choice: ");
         int choice = scanner.nextInt();
-            scanner.nextLine(); 
+        scanner.nextLine(); 
 
-            switch (choice) {
-                case 1:
-                    addCourseToStudent();
-                    break;
-                case 2:
-                    addExtracurricularToStudent();
-                    break;
-                case 3: 
-                    setStudentProgramChoice();
-                    break;
-                case 4: 
-                    deleteStudent(); 
-                    break;
-                case 5:
-                    return;
-                default:
-                    System.out.println("Invalid choice. Please try again.");
-                }
+        switch (choice) {
+            case 1:
+                addCourseToStudent();
+                break;
+            case 2:
+                addExtracurricularToStudent();
+                break;
+            case 3: 
+                setStudentProgramChoice();
+                break;
+            case 4: 
+                deleteStudent(); 
+                break;
+            case 5:
+                return;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }
 
     }
+
     // MODIFIES: this
     // EFFECTS: Adds a course to a student's record if it doesn't exist.
     private void addCourseToStudent() {
-        boolean addMoreCourses = true; 
+        
+        boolean addMoreCourses = true;
+
         while (addMoreCourses) {
+            Student student = getStudentFromUser();
+            if (student == null) {
+                continue; // Skip if student not found
+            }
+
+            addCourse(student);
+            addMoreCourses = promptContinue("Do you want to add another course for a student?");
+        }
+    }
+
+// EFFECTS: Prompts user for a student's name and returns the student if found.
+    private Student getStudentFromUser() {
         System.out.print("Enter the student's name: ");
         String studentName = scanner.nextLine();
         Student student = studentList.findStudentByName(studentName);
 
         if (student == null) {
             System.out.println("Student not found.");
-            return;
         }
+        return student;
+    }
 
+    // MODIFIES: this
+    // EFFECTS: Adds a course to the given student's record.
+    private void addCourse(Student student) {
         System.out.print("Enter the course subject: ");
         String subject = scanner.nextLine();
         System.out.print("Enter the course grade: ");
         double grade = scanner.nextDouble();
-        scanner.nextLine(); 
+        scanner.nextLine();
 
         boolean success = student.addCourse(subject, grade);
         if (success) {
-            System.out.println(subject + " added to " + studentName + "'s record.");
+            System.out.println(subject + " added to " + student.getName() + "'s record.");
         } else {
-            System.out.println(subject + " already exists for " + studentName + ".");
-        }
-        System.out.print("Do you want to add another course for a student? (yes/no): ");
-            String response = scanner.nextLine().toLowerCase();
-            if (!response.equals("yes")) {
-                addMoreCourses = false;
-            }
+            System.out.println(subject + " already exists for " + student.getName() + ".");
         }
     }
+
+
     // MODIFIES: this
     // EFFECTS: Adds an extracurricular activity to a student's record.
     private void addExtracurricularToStudent() {
         boolean addMoreExtracurricular = true;
+
         while (addMoreExtracurricular) {
-        System.out.print("Enter the student's name: ");
-        String studentName = scanner.nextLine();
-        Student student = studentList.findStudentByName(studentName);
+            Student student = getStudentFromUser();
+            if (student == null) {
+                continue; // Skip if student not found
+            }
 
-        if (student == null) {
-            System.out.println("Student not found.");
-            return;
+            addExtracurricular(student);
+            addMoreExtracurricular = promptContinue("Do you want to add another activity for a student?");
         }
+    }
 
+    // MODIFIES: this
+    // EFFECTS: Adds an extracurricular activity to the given student.
+    private void addExtracurricular(Student student) {
         System.out.print("Enter the extracurricular activity name: ");
         String activityName = scanner.nextLine();
         System.out.print("Enter the activity type (Academic, Sports, Arts, Volunteering, Leadership): ");
@@ -190,20 +215,15 @@ public class CollegeStudentApp {
 
         boolean success = student.addExtraCurricular(activityName, activityType);
         if (success) {
-            System.out.println(activityName + " added to " + studentName + "'s record.");
+            System.out.println(activityName + " added to " + student.getName() + "'s record.");
         } else {
             System.out.println("Invalid activity type. Please try again.");
         }
-        System.out.print("Do you want to add another extracurricular activity for a student? (yes/no): ");
-            String response = scanner.nextLine().toLowerCase();
-            if (!response.equals("yes")) {
-                addMoreExtracurricular = false;
-            }
-        }
-
     }
+
     // MODIFIES: this
     // EFFECTS: Sets the student's program choice if the university exists.
+    @SuppressWarnings("methodlength")
     private void setStudentProgramChoice() {
         System.out.print("Enter the student's name: ");
         String studentName = scanner.nextLine();
@@ -215,20 +235,21 @@ public class CollegeStudentApp {
         }
 
         System.out.print("Enter the university's name: ");
-            String name = scanner.nextLine();
-            University desiredUniversity = null;
+        String name = scanner.nextLine();
+        University desiredUniversity = null;
 
-            for (University university : listofUniversities) {
-                if (university.getName().equalsIgnoreCase(name)) {
-                    desiredUniversity = university;
-                    break;
-                }
+        for (University university : listofUniversities) {
+            if (university.getName().equalsIgnoreCase(name)) {
+                desiredUniversity = university;
+                break;
             }
+        }
 
-            if (desiredUniversity == null) {
-                System.out.println(name + " doesn't exist.");
-            } else {
-                System.out.println(name + " exists."); }
+        if (desiredUniversity == null) {
+            System.out.println(name + " doesn't exist.");
+        } else {
+            System.out.println(name + " exists."); 
+        }
 
         System.out.print("Enter the program name: ");
         String programName = scanner.nextLine();
@@ -243,62 +264,82 @@ public class CollegeStudentApp {
 
 // MODIFIES: this
 // EFFECTS: Removes a student from the student list if found.
-private void deleteStudent() {
-    System.out.print("Enter the student's name: ");
-    String studentName = scanner.nextLine();
-    System.out.print("Are you sure? (yes/no): ");
-    String response = scanner.nextLine().toLowerCase();
-    if (response.equals("yes")) {
-        studentList.removeStudent(studentName);
-        System.out.println(studentName + " has been deleted");
-    } else {
-        return; 
+    private void deleteStudent() {
+        System.out.print("Enter the student's name: ");
+        String studentName = scanner.nextLine();
+        System.out.print("Are you sure? (yes/no): ");
+        String response = scanner.nextLine().toLowerCase();
+        if (response.equals("yes")) {
+            studentList.removeStudent(studentName);
+            System.out.println(studentName + " has been deleted");
+        } else {
+            return; 
         }
     }
 
-        // MODIFIES: this
+    // MODIFIES: this
     // EFFECTS: Adds a university to the list if it doesn't exist.
     private void addUniversity() {
         boolean addMoreUniversities = true;
-    
+
         while (addMoreUniversities) {
-            System.out.print("Enter the university's name: ");
-            String name = scanner.nextLine();
-            System.out.print("Enter the university's location: ");
-            String location = scanner.nextLine();
-    
-            University newUniversity = new University(name, location);
-    
-            boolean universityExists = false;
-            for (University university : listofUniversities) {
-                if (university.getName().equalsIgnoreCase(name)) {
-                    universityExists = true;
-                    break;
-                }
+            University newUniversity = createUniversity();
+            if (newUniversity == null) {
+                continue; // Skip to next iteration if university exists
             }
-    
-            if (!universityExists) {
-                listofUniversities.add(newUniversity);
-                System.out.println(name + " added successfully!");
-            } else {
-                System.out.println(name + " already exists.");
-                return;
-            }
-            
-            System.out.print("Enter the admission rate: ");
-            double admissionRate = scanner.nextDouble();
-            scanner.nextLine();
-            newUniversity.changeAdmissionRate(admissionRate);
-    
-            System.out.print("Do you want to add another university? (yes/no): ");
-            String response = scanner.nextLine().toLowerCase();
-            if (!response.equals("yes")) {
-                addMoreUniversities = false;
-            }
+
+            setUniversityAdmissionRate(newUniversity);
+            addMoreUniversities = addUniversityCountinue("Do you want to add another university?");
         }
     }
 
+    // EFFECTS: Prompts user for university details and returns a new university if unique.
+    private University createUniversity() {
+        System.out.print("Enter the university's name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter the university's location: ");
+        String location = scanner.nextLine();
+
+        if (isUniversityInList(name)) {
+            System.out.println(name + " already exists.");
+            return null;
+        }
+
+        University newUniversity = new University(name, location);
+        listofUniversities.add(newUniversity);
+        System.out.println(name + " added successfully!");
+        return newUniversity;
+    }
+
+    // EFFECTS: Checks if a university already exists in the list.
+    private boolean isUniversityInList(String name) {
+        for (University university : listofUniversities) {
+            if (university.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Prompts user to set admission rate for a university.
+    private void setUniversityAdmissionRate(University university) {
+        System.out.print("Enter the admission rate: ");
+        double admissionRate = scanner.nextDouble();
+        scanner.nextLine();
+        university.changeAdmissionRate(admissionRate);
+    }
+
+    // EFFECTS: Asks the user if they want to continue an action.
+    private boolean addUniversityCountinue(String message) {
+        System.out.print(message + " (yes/no): ");
+        String response = scanner.nextLine().toLowerCase();
+        return response.equals("yes");
+    }
+
+
     // EFFECTS: Displays a menu to edit university-related options.
+    @SuppressWarnings("methodlength")
     private void editUniversity() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("1. Add Program to a Specific University");
@@ -308,108 +349,125 @@ private void deleteStudent() {
         System.out.println("5. Exit");
         System.out.print("Enter your choice: ");
         int choice = scanner.nextInt();
-            scanner.nextLine(); 
-
-            switch (choice) {
-                case 1:
-                    addProgram();
-                    break;
-                case 2:
-                    addUniversity();
-                    break;
-                case 3: 
-                    deleteUniversity(); 
-                    break;
-                case 4: 
-                    changeAdmissionRate();
-                    break;
-                case 5: 
-                    return;
-                default:
-                    System.out.println("Invalid choice. Please try again.");
-                }
-            
-            }
+        scanner.nextLine();
+        switch (choice) {
+            case 1:
+                addProgram();
+                break;
+            case 2:
+                addUniversity();
+                break;
+            case 3: 
+                deleteUniversity(); 
+                break;
+            case 4: 
+                changeAdmissionRate();
+                break;
+            case 5: 
+                return;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }
+    }
 
     // MODIFIES: this
-    // EFFECTS: Adds a program to a university if it doesn't exist.           
+    // EFFECTS: Adds a program to a university if it doesn't exist.
     private void addProgram() {
         boolean addMorePrograms = true;
-            
-        while (addMorePrograms) {
-        System.out.print("Enter the university's name: ");
-        String name = scanner.nextLine();
-        University desiredUniversity = null;
-            
-        for (University university : listofUniversities) {
-            if (university.getName().equalsIgnoreCase(name)) {
-            desiredUniversity = university;
-            break;
-        }
-        }
 
-        if (desiredUniversity == null) {
-            System.out.println(name + " doesn't exist.");
-        } else {
-            System.out.println(name + " exists.");
+        while (addMorePrograms) {
+            University desiredUniversity = getUniversityFromUser();
+            if (desiredUniversity == null) {
+                System.out.println("University not found.");
+                continue;
+            }
 
             boolean addMore = true;
             while (addMore) {
-                System.out.print("Enter the program name: ");
-                String newProgram = scanner.nextLine();
-
-                if (!desiredUniversity.isThereProgram(newProgram)) {
-                    desiredUniversity.addProgram(newProgram);
-                    System.out.println(newProgram + " has been added to " + name);
-                } else {
-                    System.out.println(newProgram + " already exists in " + name);
+                Program program = createNewProgram(desiredUniversity);
+                if (program != null) {
+                    addCourseRequirements(program);
                 }
-
-                Program program = new Program(newProgram, desiredUniversity);
-
-                System.out.print("Enter Required Grade For the Program: ");
-                double programGrade = scanner.nextDouble();
-                scanner.nextLine(); 
-                program.setRequirements(programGrade);
-                System.out.println("Grade Added");
-
-                System.out.print("Most preferred activity: ");
-                String preferredActivity = scanner.nextLine();
-                program.setExtracurricularRequirement(preferredActivity);
-
-                boolean addCourseForProgram = true;
-                while (addCourseForProgram) {
-                    System.out.print("Enter the course subject: ");
-                    String subject = scanner.nextLine();
-                    boolean addedCourseSuccessfully = program.setCourseRequirements(subject);
-                    if (addedCourseSuccessfully) {
-                        System.out.println("Course has been added to " + newProgram);
-                    } else {
-                        System.out.println("Course already exists in " + newProgram);
-                    }
-
-                    System.out.print("Do you want to add another course? (yes/no): ");
-                    String courseResponse = scanner.nextLine().toLowerCase();
-                    if (!courseResponse.equals("yes")) {
-                        addCourseForProgram = false;
-                    }
-                }
-
-                System.out.print("Do you want to add another program to this university? (yes/no): ");
-                String programResponse = scanner.nextLine().toLowerCase();
-                if (!programResponse.equals("yes")) {
-                    addMore = false;
-                }
+                addMore = addUniversityCountinue("Do you want to add another program to this university?");
             }
-        }
 
-        System.out.print("Do you want to add programs to a different university? (yes/no): ");
-        String universityResponse = scanner.nextLine().toLowerCase();
-        if (!universityResponse.equals("yes")) {
-            addMorePrograms = false;
+            addMorePrograms = addUniversityCountinue("Do you want to add programs to a different university?");
         }
     }
-}
+
+    // EFFECTS: Prompts user for a university name and returns the matching university.
+    private University getUniversityFromUser() {
+        System.out.print("Enter the university's name: ");
+        String name = scanner.nextLine();
+        for (University university : listofUniversities) {
+            if (university.getName().equalsIgnoreCase(name)) {
+                System.out.println(name + " exists.");
+                return university;
+            }
+        }
+        return null;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Creates and adds a new program to the given university.
+    private Program createNewProgram(University university) {
+        System.out.print("Enter the program name: ");
+        String newProgram = scanner.nextLine();
+
+        if (university.isThereProgram(newProgram)) {
+            System.out.println(newProgram + " already exists in " + university.getName());
+            return null;
+        }
+
+        university.addProgram(newProgram);
+        System.out.println(newProgram + " has been added to " + university.getName());
+
+        Program program = new Program(newProgram, university);
+        setProgramRequirements(program);
+        return program;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Sets grade and extracurricular requirements for a program.
+    private void setProgramRequirements(Program program) {
+        System.out.print("Enter Required Grade For the Program: ");
+        double programGrade = scanner.nextDouble();
+        scanner.nextLine();
+        program.setRequirements(programGrade);
+        System.out.println("Grade Added");
+
+        System.out.print("Most preferred activity: ");
+        String preferredActivity = scanner.nextLine();
+        program.setExtracurricularRequirement(preferredActivity);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Prompts user to add course requirements to a program.
+    private void addCourseRequirements(Program program) {
+        boolean addCourseForProgram = true;
+
+        while (addCourseForProgram) {
+            System.out.print("Enter the course subject: ");
+            String subject = scanner.nextLine();
+            boolean addedCourseSuccessfully = program.setCourseRequirements(subject);
+
+            if (addedCourseSuccessfully) {
+                System.out.println("Course has been added to " + program.getName());
+            } else {
+                System.out.println("Course already exists in " + program.getName());
+            }
+
+            addCourseForProgram = addUniversityCountinue("Do you want to add another course?");
+        }
+    }
+
+    // EFFECTS: Asks the user if they want to continue an action.
+    private boolean promptContinue(String message) {
+        System.out.print(message + " (yes/no): ");
+        String response = scanner.nextLine().toLowerCase();
+        return response.equals("yes");
+    }
+
 
 
     // MODIFIES: this
@@ -423,23 +481,23 @@ private void deleteStudent() {
             if (university.getName().equalsIgnoreCase(name)) {
                 deletedUniversity = university;
                 break;
-                }
             }
+        }
     
         if (deletedUniversity == null) {
             System.out.println(name + " doesn't exist.");
-            } else {
-                System.out.println(name + " exists.");
-            }
-            System.out.print("Are you sure? (yes/no): ");
-            String response = scanner.nextLine().toLowerCase();
-            if (response.equals("yes")) {
-                listofUniversities.remove(deletedUniversity);
-                System.out.println(name + " has been deleted");
-            } else {
-                return; 
-            }
+        } else {
+            System.out.println(name + " exists.");
         }
+        System.out.print("Are you sure? (yes/no): ");
+        String response = scanner.nextLine().toLowerCase();
+        if (response.equals("yes")) {
+            listofUniversities.remove(deletedUniversity);
+            System.out.println(name + " has been deleted");
+        } else {
+            return; 
+        }
+    }
 
     // MODIFIES: this
     // EFFECTS: Changes the admission rate of a university if it exists.
@@ -463,10 +521,10 @@ private void deleteStudent() {
         }
 
         System.out.print("Enter the new admission rate: ");
-            double admissionRate = scanner.nextDouble();
-            scanner.nextLine();
-            desiredUniversity.changeAdmissionRate(admissionRate);
-            System.err.println("Admission Rate changed to: " + admissionRate);
+        double admissionRate = scanner.nextDouble();
+        scanner.nextLine();
+        desiredUniversity.changeAdmissionRate(admissionRate);
+        System.err.println("Admission Rate changed to: " + admissionRate);
     }
 
     // EFFECTS: Displays a menu for viewing students or universities.
@@ -524,7 +582,7 @@ private void deleteStudent() {
         System.out.println("Student Details:");
         System.out.println("- Name: " + student.getName());
         System.out.println("- Grade: " + student.getGrade());
-        System.out.println("- Program Choice: " + (student.getProgramChoice() != null ? student.getProgramChoice().getName() : "None"));
+        System.out.println("- Program Choice: " + student.getProgramChoice());
 
         System.out.println("- Desired Universities:");
         for (University university : student.getUniversities()) {

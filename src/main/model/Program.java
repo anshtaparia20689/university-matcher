@@ -57,15 +57,12 @@ public class Program {
             // }
             if (extracurricular.getType().equals(activityType)) {
                 total += 2;
-            }
-            else {
+            } else {
                 total += 1; 
             }    
         }
         return total; 
-        
-
-     }
+    }
 
     // EFFECTS: Returns the name of the program.
     public String getName() {

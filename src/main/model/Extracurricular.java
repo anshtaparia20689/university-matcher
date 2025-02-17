@@ -8,9 +8,7 @@ public class Extracurricular {
     private String name; // Name of Activity
     private String type; // The type of activity is it
     private int hours; // number of hours partipacted in the activity
-    private static final List<String> validActivites = Arrays.asList(
-    "Academic", "Sports", "Arts", "Volunteering", "Leadership" // VALID ACTIVITES 
-);
+    private List<String> validActivites; // VALID ACTIVITES 
 
     /*
      * REQUIRES: Name and type has to be a non-zero length
@@ -20,7 +18,10 @@ public class Extracurricular {
     public Extracurricular(String name, String type) {
         this.name = name; 
         this.type = type; 
-        this.hours = 0; 
+        this.hours = 0;
+        validActivites = Arrays.asList(
+        "Academic", "Sports", "Arts", "Volunteering", "Leadership" 
+    ); 
 
     }
 
