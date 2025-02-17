@@ -57,6 +57,24 @@ public class UniversityTest {
     }
 
     @Test
+    public void testGetProgramByName() {
+        university.addProgram("Computer Science");
+        university.addProgram("Mathematics");
+    
+        assertNotNull(university.getProgramByName("Computer Science"));
+        assertEquals("Computer Science", university.getProgramByName("Computer Science").getName());
+    
+        assertNotNull(university.getProgramByName("Mathematics"));
+        assertEquals("Mathematics", university.getProgramByName("Mathematics").getName());
+    
+        assertNull(university.getProgramByName("Physics")); // Should still return null
+    }
+    
+
+
+    
+
+    @Test
     void testChangeAdmissionRate() {
         university.changeAdmissionRate(50.0);
         assertEquals(50.0, university.getAdmissionRate(), 0);

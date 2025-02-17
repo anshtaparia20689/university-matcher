@@ -121,23 +121,6 @@ public class StudentTest {
     }
 
     @Test
-    void testMeetsProgramRequirements() {
-        student.addCourse("Math", 85.0);
-        student.addCourse("Physics", 75.0);
-    
-        testProgram.setCourseRequirements("Math");
-        testProgram.setRequirements(80.0);
-        assertTrue(student.meetsProgramRequirements(testProgram));
-    
-        testProgram.setRequirements(85.0);
-        assertFalse(student.meetsProgramRequirements(testProgram));
-    
-        testProgram2.setCourseRequirements("Biology");
-        testProgram2.setRequirements(70.0);
-        assertFalse(student.meetsProgramRequirements(testProgram2));
-    }
-
-    @Test
     void testCalculateGrade() {
         student.addCourse("Math", 80.0);
         student.addCourse("Physics", 70.0);

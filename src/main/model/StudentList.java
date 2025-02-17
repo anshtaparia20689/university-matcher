@@ -52,22 +52,10 @@ public class StudentList {
         return null;
     }
 
-    // REQUIRES: program is a valid Program object
-    // EFFECTS: Returns a list of students who meet the requirements for the given program.
-    //          Returns an empty list if no students match.
-    public List<Student> getStudentsMeetingProgramRequirements(Program program) {
-        List<Student> potentialStudents = new ArrayList<>();
-        for (Student student : listofStudent) {
-            if (student.meetsProgramRequirements(program)) {
-                potentialStudents.add(student);
-            }
-        }
-        return potentialStudents;
-    }
-
     public List<Student> getStudentList() {
         return new ArrayList<>(listofStudent);
     }
+
 
 }
 

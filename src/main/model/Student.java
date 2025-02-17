@@ -100,23 +100,7 @@ public class Student {
         }
         return false; 
     }
-
-    // REQUIRES: program is already a valid program
-    // EFFECTS: Checks if the student meets the requirements of a given program
-public boolean meetsProgramRequirements(Program program) {
-    if (this.grade < program.getRequiredGrade()) {
-        return false; 
-    }
-
-    for (Course requiredCourse : program.getRequiredCourses()) {
-        if (!this.listofCourses.contains(requiredCourse)) {
-            return false; 
-        }
-    }
-
-    return true; 
-}
-
+    
     // REQUIRES: All course grades >= 0.0
     // MODIFIES: this
     // EFFECTS: Calculates and updates the average grade of all the student's courses

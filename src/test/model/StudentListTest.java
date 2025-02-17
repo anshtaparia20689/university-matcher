@@ -2,7 +2,6 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -55,41 +54,5 @@ public class StudentListTest {
         assertEquals("Ansh", studentList.findStudentByName("Ansh").getName());
         assertEquals("Josh", studentList.findStudentByName("Josh").getName());
         assertNull(studentList.findStudentByName("Charlie")); 
-    }
-
-    @Test
-    void testGetStudentsMeetingProgramRequirements() {
-        
-        assertEquals(0, studentList.getStudentsMeetingProgramRequirements(null).size());
-
-        studentList.addStudent("Ansh");
-        studentList.addStudent("Josh");
-    
-        Student student1 = studentList.findStudentByName("Ansh");
-        Student student2 = studentList.findStudentByName("Josh");
-    
-    
-        student1.addCourse("Math", 85.0);
-        student2.addCourse("Math", 75.0);
-    
-        program.setCourseRequirements("Math");
-        program.setRequirements(80.0);
-    
-        List<Student> potentialStudents = studentList.getStudentsMeetingProgramRequirements(program);
-        assertEquals(1, potentialStudents.size());
-        assertEquals(student1.getName(), potentialStudents.get(0).getName());
-
-        
-    }
-
-    @Test
-    void testGetStudentList() {
-        studentList.addStudent("Ansh");
-        studentList.addStudent("Josh");
-
-        List<Student> allStudents = studentList.getStudentList();
-        assertEquals(2, allStudents.size());
-        assertEquals("Ansh", allStudents.get(0).getName());
-        assertEquals("Josh", allStudents.get(1).getName());
     }
 }

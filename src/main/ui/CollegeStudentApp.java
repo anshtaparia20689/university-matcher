@@ -26,9 +26,8 @@ public class CollegeStudentApp {
             System.out.println("2. Edit Student Record");
             System.out.println("3. Add Univerisites");
             System.out.println("4. Edit Universities");
-            System.out.println("5. Check if a Student Meets Program Requirements");
-            System.out.println("6. View");
-            System.out.println("7. Exit");
+            System.out.println("5. View");
+            System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
 
             int choice = scanner.nextInt();
@@ -48,12 +47,9 @@ public class CollegeStudentApp {
                     editUniversity();
                     break;
                 case 5:
-                    checkStudentMeetsProgramRequirements();
-                    break;
-                case 6:
                     displayMenu();
                     break;
-                case 7:
+                case 6:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -471,52 +467,6 @@ private void deleteStudent() {
             scanner.nextLine();
             desiredUniversity.changeAdmissionRate(admissionRate);
             System.err.println("Admission Rate changed to: " + admissionRate);
-    }
-
-    // EFFECTS: Checks if a student meets program requirements.
-    private void checkStudentMeetsProgramRequirements() {
-        System.out.print("Enter the student's name: ");
-        String studentName = scanner.nextLine();
-        Student student = studentList.findStudentByName(studentName);
-
-        if (student == null) {
-            System.out.println("Student not found.");
-            return;
-        }
-
-        System.out.print("Enter the university's name: ");
-        String universityName = scanner.nextLine();
-        University desiredUniversity = null;
-
-        for (University university : listofUniversities) {
-            if (university.getName().equalsIgnoreCase(universityName)) {
-                desiredUniversity = university;
-                break;
-            }
-        }
-
-        if (desiredUniversity == null) {
-            System.out.println(universityName + " doesn't exist.");
-            return;
-        } else {
-            System.out.println(universityName + " exists.");
-        }
-
-        System.out.print("Enter the program name: ");
-        String programName = scanner.nextLine();
-
-        Program program = desiredUniversity.getProgramByName(programName);
-        if (program == null) {
-            System.out.println(programName + " doesn't exist in " + universityName);
-            return;
-        }
-
-        boolean meetsRequirements = student.meetsProgramRequirements(program);
-        if (meetsRequirements) {
-            System.out.println(studentName + " meets the requirements for " + programName + ".");
-        } else {
-            System.out.println(studentName + " does not meet the requirements for " + programName + ".");
-        }
     }
 
     // EFFECTS: Displays a menu for viewing students or universities.
