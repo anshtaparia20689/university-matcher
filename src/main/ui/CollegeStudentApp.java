@@ -475,31 +475,157 @@ private void deleteStudent() {
 
     // EFFECTS: Checks if a student meets program requirements.
     private void checkStudentMeetsProgramRequirements() {
-        // stub
+        System.out.print("Enter the student's name: ");
+        String studentName = scanner.nextLine();
+        Student student = studentList.findStudentByName(studentName);
+
+        if (student == null) {
+            System.out.println("Student not found.");
+            return;
+        }
+
+        System.out.print("Enter the university's name: ");
+        String universityName = scanner.nextLine();
+        University desiredUniversity = null;
+
+        for (University university : listofUniversities) {
+            if (university.getName().equalsIgnoreCase(universityName)) {
+                desiredUniversity = university;
+                break;
+            }
+        }
+
+        if (desiredUniversity == null) {
+            System.out.println(universityName + " doesn't exist.");
+            return;
+        } else {
+            System.out.println(universityName + " exists.");
+        }
+
+        System.out.print("Enter the program name: ");
+        String programName = scanner.nextLine();
+
+        Program program = desiredUniversity.getProgramByName(programName);
+        if (program == null) {
+            System.out.println(programName + " doesn't exist in " + universityName);
+            return;
+        }
+
+        boolean meetsRequirements = student.meetsProgramRequirements(program);
+        if (meetsRequirements) {
+            System.out.println(studentName + " meets the requirements for " + programName + ".");
+        } else {
+            System.out.println(studentName + " does not meet the requirements for " + programName + ".");
+        }
     }
 
     // EFFECTS: Displays a menu for viewing students or universities.
     private void displayMenu() {
-        // stub
+        while (true) {
+            System.out.println("1. View Students");
+            System.out.println("2. View Universities");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    viewAllStudents();
+                    break;
+                case 2:
+                    viewAllUniversities();
+                    break;
+                case 3:
+                    System.out.println("Exiting...");
+                    return;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
     }
 
-    // EFFECTS: Displays all students.
+    // EFFECTS: Displays all students 
     private void viewAllStudents() {
-        // stub
+        List<Student> students = studentList.getStudentList();
+        if (students.isEmpty()) {
+            System.out.println("No students found.");
+            return;
+        }
+
+        System.out.println("List of Students:");
+        for (int i = 0; i < students.size(); i++) {
+            System.out.println((i + 1) + ". " + students.get(i).getName());
+        }
+
+        System.out.print("Enter the number of the student to view details (or 0 to go back): ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice > 0 && choice <= students.size()) {
+            viewStudentDetails(students.get(choice - 1));
+        } else if (choice != 0) {
+            System.out.println("Invalid choice.");
+        }
     }
 
-    // EFFECTS: Displays a specific student with all their details.
+    // EFFECTS: Displays a specific student with all their details.  
     private void viewStudentDetails(Student student) {
-        // stub
+        System.out.println("Student Details:");
+        System.out.println("- Name: " + student.getName());
+        System.out.println("- Grade: " + student.getGrade());
+        System.out.println("- Program Choice: " + (student.getProgramChoice() != null ? student.getProgramChoice().getName() : "None"));
+
+        System.out.println("- Desired Universities:");
+        for (University university : student.getUniversities()) {
+            System.out.println("  - " + university.getName() + " (" + university.getLocation() + ")");
+        }
+
+        System.out.println("- Extracurricular Activities:");
+        for (Extracurricular activity : student.getExtraCurricular()) {
+            System.out.println("  - " + activity.getName() + " (" + activity.getType() + ")");
+        }
+
+        System.out.println("- Courses:");
+        for (Course course : student.getCourses()) {
+            System.out.println("  - " + course.getSubject() + " (Grade: " + course.getGrade() + ")");
+        }
     }
 
     // EFFECTS: Displays all universities.
     private void viewAllUniversities() {
-        // stub
+        List<University> universities = new ArrayList<>(listofUniversities);
+        if (universities.isEmpty()) {
+            System.out.println("No universities found.");
+            return;
+        }
+
+        System.out.println("List of Universities:");
+        for (int i = 0; i < universities.size(); i++) {
+            System.out.println((i + 1) + ". " + universities.get(i).getName());
+        }
+
+        System.out.print("Enter the number of the university to view details (or 0 to go back): ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice > 0 && choice <= universities.size()) {
+            viewUniversityDetails(universities.get(choice - 1));
+        } else if (choice != 0) {
+            System.out.println("Invalid choice.");
+        }
     }
 
     // EFFECTS: Displays a specific university with their details.
     private void viewUniversityDetails(University university) {
-        // stub
+        System.out.println("University Details:");
+        System.out.println("- Name: " + university.getName());
+        System.out.println("- Location: " + university.getLocation());
+        System.out.println("- Admission Rate: " + university.getAdmissionRate() + "%");
+
+        System.out.println("- Programs Offered:");
+        for (Program program : university.getPrograms()) {
+            System.out.println("  - " + program.getName());
+        }
     }
 }
