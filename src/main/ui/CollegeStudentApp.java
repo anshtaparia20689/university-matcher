@@ -64,7 +64,6 @@ public class CollegeStudentApp {
 
     // MODIFIES: this
     // EFFECTS: Adds a student and allows assigning universities.
-    @SuppressWarnings("methodlength")
     private void addStudent() {
         System.out.print("Enter the student's name: ");
         String name = scanner.nextLine();
@@ -84,6 +83,11 @@ public class CollegeStudentApp {
             return; 
         }
     
+        getAddMoreUniversities(newStudent);
+    }
+
+
+    private void getAddMoreUniversities(Student newStudent) {
         boolean addMoreUniversities = true;
         while (addMoreUniversities) {
             System.out.print("Enter a desired university for the student: ");
@@ -109,15 +113,8 @@ public class CollegeStudentApp {
     }
 
     // EFFECTS: Displays menu options for editing a student record.
-    @SuppressWarnings("methodlength")
     private void editStudent() {
-        System.out.println("\nWhat would you like to do?");
-        System.out.println("1. Add Courses to a Student");
-        System.out.println("2. Add Extracurricular to a Student");
-        System.out.println("3. Add Program to a Student");
-        System.out.println("4. Delete Student");
-        System.out.println("5. Exit");
-        System.out.print("Enter your choice: ");
+        choices();
         int choice = scanner.nextInt();
         scanner.nextLine(); 
 
@@ -140,6 +137,17 @@ public class CollegeStudentApp {
                 System.out.println("Invalid choice. Please try again.");
         }
 
+    }
+
+
+    private void choices() {
+        System.out.println("\nWhat would you like to do?");
+        System.out.println("1. Add Courses to a Student");
+        System.out.println("2. Add Extracurricular to a Student");
+        System.out.println("3. Add Program to a Student");
+        System.out.println("4. Delete Student");
+        System.out.println("5. Exit");
+        System.out.print("Enter your choice: ");
     }
 
     // MODIFIES: this
@@ -223,7 +231,6 @@ public class CollegeStudentApp {
 
     // MODIFIES: this
     // EFFECTS: Sets the student's program choice if the university exists.
-    @SuppressWarnings("methodlength")
     private void setStudentProgramChoice() {
         System.out.print("Enter the student's name: ");
         String studentName = scanner.nextLine();
@@ -251,6 +258,11 @@ public class CollegeStudentApp {
             System.out.println(name + " exists."); 
         }
 
+        getSuccessfulProgram(studentName, student, name, desiredUniversity);
+    }
+
+
+    private void getSuccessfulProgram(String studentName, Student student, String name, University desiredUniversity) {
         System.out.print("Enter the program name: ");
         String programName = scanner.nextLine();
 
@@ -339,15 +351,8 @@ public class CollegeStudentApp {
 
 
     // EFFECTS: Displays a menu to edit university-related options.
-    @SuppressWarnings("methodlength")
     private void editUniversity() {
-        System.out.println("\nWhat would you like to do?");
-        System.out.println("1. Add Program to a Specific University");
-        System.out.println("2. Add More Univerisites");
-        System.out.println("3. Delete Universities");
-        System.out.println("4. Edit Admission Rate");
-        System.out.println("5. Exit");
-        System.out.print("Enter your choice: ");
+        universityChoices();
         int choice = scanner.nextInt();
         scanner.nextLine();
         switch (choice) {
@@ -368,6 +373,17 @@ public class CollegeStudentApp {
             default:
                 System.out.println("Invalid choice. Please try again.");
         }
+    }
+
+
+    private void universityChoices() {
+        System.out.println("\nWhat would you like to do?");
+        System.out.println("1. Add Program to a Specific University");
+        System.out.println("2. Add More Univerisites");
+        System.out.println("3. Delete Universities");
+        System.out.println("4. Edit Admission Rate");
+        System.out.println("5. Exit");
+        System.out.print("Enter your choice: ");
     }
 
     // MODIFIES: this
