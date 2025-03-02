@@ -1,0 +1,52 @@
+{
+    "courses": [
+      {
+        "subject": "Math",
+        "grade": 90.0
+      }
+    ],
+    "universities": [
+      {
+        "name": "UBC",
+        "location": "Vancouver",
+        "admissionRate": 50.0,
+        "programs": []
+      },
+      {
+        "name": "SFU",
+        "location": "Burnaby",
+        "admissionRate": 70.0,
+        "programs": []
+      }
+    ],
+    "students": [
+      {
+        "name": "John Doe",
+        "grade": 85.0,
+        "universities": [
+          {
+            "name": "UBC",
+            "location": "Vancouver"
+          },
+          {
+            "name": "SFU",
+            "location": "Burnaby"
+          }
+        ],
+        "courses": [
+          {
+            "subject": "Math",
+            "grade": 90.0
+          }
+        ],
+        "extracurriculars": [
+          {
+            "name": "Basketball",
+            "type": "Sports"
+          }
+        ]
+      }
+    ],
+    "programs": [],
+    "extracurriculars": []
+  }

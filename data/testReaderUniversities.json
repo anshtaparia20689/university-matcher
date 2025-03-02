@@ -1,0 +1,20 @@
+{
+    "courses": [],
+    "universities": [
+      {
+        "name": "UBC",
+        "location": "Vancouver",
+        "admissionRate": 50.0,
+        "programs": []
+      },
+      {
+        "name": "SFU",
+        "location": "Burnaby",
+        "admissionRate": 70.0,
+        "programs": []
+      }
+    ],
+    "students": [],
+    "programs": [],
+    "extracurriculars": []
+  }

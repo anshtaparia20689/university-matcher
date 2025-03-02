@@ -1,0 +1,13 @@
+{
+    "courses": [],
+    "universities": [],
+    "students": [{
+        "courses": [],
+        "universities": [],
+        "grade": 0,
+        "name": "John Doe",
+        "extracurriculars": []
+    }],
+    "programs": [],
+    "extracurriculars": []
+}

@@ -1,0 +1,16 @@
+{
+    "courses": [
+      {
+        "subject": "Math",
+        "grade": 90.0
+      },
+      {
+        "subject": "Physics",
+        "grade": 85.0
+      }
+    ],
+    "universities": [],
+    "students": [],
+    "programs": [],
+    "extracurriculars": []
+  }

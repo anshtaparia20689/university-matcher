@@ -1,0 +1,30 @@
+{
+    "courses": [],
+    "universities": [
+      {
+        "name": "UBC",
+        "location": "Vancouver",
+        "admissionRate": 50.0,
+        "programs": [
+          {
+            "name": "Computer Science",
+            "requiredGrade": 85.0,
+            "activityType": "Academic",
+            "requiredCourses": [
+              {
+                "subject": "Math",
+                "grade": 90.0
+              },
+              {
+                "subject": "Physics",
+                "grade": 85.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "students": [],
+    "programs": [],
+    "extracurriculars": []
+  }

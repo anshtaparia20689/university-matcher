@@ -1,0 +1,16 @@
+{
+    "courses": [],
+    "universities": [],
+    "students": [],
+    "programs": [],
+    "extracurriculars": [
+      {
+        "name": "Basketball",
+        "type": "Sports"
+      },
+      {
+        "name": "Choir",
+        "type": "Arts"
+      }
+    ]
+  }
