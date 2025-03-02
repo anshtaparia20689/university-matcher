@@ -2,6 +2,7 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -50,4 +51,16 @@ public class ExtracurricularTest {
         Extracurricular leadershipActivity = new Extracurricular("Student Council", "Leadership");
         assertTrue(leadershipActivity.isValidActivity());
     }
+
+    @Test
+    void testToJson() {
+    Extracurricular activity = new Extracurricular("Chess", "Academic");
+    activity.addHours(5);
+    JSONObject json = activity.toJson();
+
+    assertEquals("Chess", json.getString("name"));
+    assertEquals("Academic", json.getString("type"));
+    assertEquals(5, json.getInt("hours"));
+}
+
 }

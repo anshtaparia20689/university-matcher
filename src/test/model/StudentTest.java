@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +32,6 @@ public class StudentTest {
     void testConstructor() {
         assertEquals("Ansh", student.getName());
         assertEquals(0.0, student.getGrade(), 0);
-        assertEquals(null, student.getProgramChoice());
         assertEquals(0, student.getExtraCurricular().size());
         assertEquals(0, student.getUniversities().size());
         assertEquals(0, student.getCourses().size());
@@ -112,13 +113,6 @@ public class StudentTest {
         assertEquals(92.5, student.getGrade(), 0);
     }
 
-    @Test
-    void testSetProgramChoice() {
-        assertFalse(student.setProgramChoice("Medicine", testUniversity));
-        testUniversity.addProgram("Computer Science");
-        assertTrue(student.setProgramChoice("Computer Science", testUniversity));
-        assertEquals(testProgram.getName(), student.getProgramChoice().getName());
-    }
 
     @Test
     void testCalculateGrade() {
@@ -135,7 +129,6 @@ public class StudentTest {
     void testCoursesRequired() {
         testProgram.setCourseRequirements("Math");
         testProgram.setCourseRequirements("Physics");
-        student.setProgramChoice("Computer Science", testUniversity);
         List<Course> missingCourses = student.coursesRequired(testProgram);
         assertEquals(2, missingCourses.size());
         student.addCourse("Math", 85.0);
@@ -146,6 +139,24 @@ public class StudentTest {
         missingCourses = student.coursesRequired(testProgram);
         assertEquals(0, missingCourses.size());
     }
+    
+    @Test
+    void testToJson() {
+    Student student = new Student("David");
+    student.addCourse("Math", 92.0);
+    student.addExtraCurricular("Basketball", "Sports");
+
+    JSONObject json = student.toJson();
+    assertEquals("David", json.getString("name"));
+    assertEquals(0.0, json.getDouble("grade"));
+
+    JSONArray coursesArray = json.getJSONArray("courses");
+    assertEquals(1, coursesArray.length());
+
+    JSONArray extracurricularsArray = json.getJSONArray("extracurriculars");
+    assertEquals(1, extracurricularsArray.length());
+}
+
 }
 
 

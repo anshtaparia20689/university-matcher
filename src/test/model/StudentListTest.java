@@ -2,7 +2,8 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -55,4 +56,15 @@ public class StudentListTest {
         assertEquals("Josh", studentList.findStudentByName("Josh").getName());
         assertNull(studentList.findStudentByName("Charlie")); 
     }
+    
+    @Test
+    void testToJson() {
+    StudentList studentList = new StudentList();
+    studentList.addStudent("Frank");
+
+    JSONObject json = studentList.toJson();
+    JSONArray studentsArray = json.getJSONArray("students");
+    assertEquals(1, studentsArray.length());
+}
+
 }
