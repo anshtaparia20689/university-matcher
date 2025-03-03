@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class University {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class University implements Writable {
 
     private String name; // Name of the university
     private String location; // Location of the university
@@ -96,4 +101,27 @@ public class University {
     public double getAdmissionRate() {
         return admissionRate;
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("location", location);
+        json.put("admissionRate", admissionRate);
+        json.put("programs", programsToJson());
+        return json;
+    }
+    
+    // EFFECTS: returns programs in this university as a JSON array
+    private JSONArray programsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Program p : listOfPrograms) {
+            jsonArray.put(p.toJson());
+        }
+        return jsonArray;
+    }
+
+    
+
+    
 }
