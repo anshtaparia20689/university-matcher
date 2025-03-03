@@ -94,28 +94,26 @@ public class Program implements Writable {
     }
 
     @Override
-public JSONObject toJson() {
-    JSONObject json = new JSONObject();
-    json.put("name", programName);
-    json.put("requiredGrade", grade);
-    json.put("requiredActivityType", activityType);
-    json.put("university", university.getName());
-    json.put("requiredCourses", coursesToJson());
-    return json;
-}
-
-// EFFECTS: returns required courses in this program as a JSON array
-private JSONArray coursesToJson() {
-    JSONArray jsonArray = new JSONArray();
-    for (Course c : courseRequirement) {
-        JSONObject courseJson = new JSONObject();
-        courseJson.put("subject", c.getSubject());
-        courseJson.put("grade", c.getGrade());
-        jsonArray.put(courseJson);
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", programName);
+        json.put("requiredGrade", grade);
+        json.put("requiredActivityType", activityType);
+        json.put("university", university.getName());
+        json.put("requiredCourses", coursesToJson());
+        return json;
     }
-    return jsonArray;
-}
 
-
+    // EFFECTS: returns required courses in this program as a JSON array
+    private JSONArray coursesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Course c : courseRequirement) {
+            JSONObject courseJson = new JSONObject();
+            courseJson.put("subject", c.getSubject());
+            courseJson.put("grade", c.getGrade());
+            jsonArray.put(courseJson);
+        }
+        return jsonArray;
+    }
 
 }

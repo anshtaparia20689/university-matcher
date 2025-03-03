@@ -141,67 +141,67 @@ public class Student implements Writable {
         return grade;
     }
 
-// EFFECTS: Returns the list of universities the student is interested in
-public List<University> getUniversities() {
-    return listofUniversities; 
-}
+    // EFFECTS: Returns the list of universities the student is interested in
+    public List<University> getUniversities() {
+        return listofUniversities; 
+    }
 
-// EFFECTS: Returns the list of extracurriculars the student is involved in
-public List<Extracurricular> getExtraCurricular() {
-    return listofExtracurriculars; 
-}
+    // EFFECTS: Returns the list of extracurriculars the student is involved in
+    public List<Extracurricular> getExtraCurricular() {
+        return listofExtracurriculars; 
+    }
 
-// EFFECTS: Returns the list of courses the student is taking
-public List<Course> getCourses() {
-    return listofCourses;  
-}
+    // EFFECTS: Returns the list of courses the student is taking
+    public List<Course> getCourses() {
+        return listofCourses;  
+    }
 
 
 
     @Override
-public JSONObject toJson() {
-    JSONObject json = new JSONObject();
-    json.put("name", name);
-    json.put("grade", grade);
-    json.put("universities", universitiesToJson());
-    json.put("courses", coursesToJson());
-    json.put("extracurriculars", extracurricularsToJson());
-    return json;
-}
-
-// EFFECTS: returns universities as a JSON array
-private JSONArray universitiesToJson() {
-    JSONArray jsonArray = new JSONArray();
-    for (University u : listofUniversities) {
-        JSONObject universityJson = new JSONObject();
-        universityJson.put("name", u.getName());
-        universityJson.put("location", u.getLocation());
-        jsonArray.put(universityJson);
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("grade", grade);
+        json.put("universities", universitiesToJson());
+        json.put("courses", coursesToJson());
+        json.put("extracurriculars", extracurricularsToJson());
+        return json;
     }
-    return jsonArray;
-}
+
+    // EFFECTS: returns universities as a JSON array
+    private JSONArray universitiesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (University u : listofUniversities) {
+            JSONObject universityJson = new JSONObject();
+            universityJson.put("name", u.getName());
+            universityJson.put("location", u.getLocation());
+            jsonArray.put(universityJson);
+        }
+        return jsonArray;
+    }
 
 // EFFECTS: returns courses as a JSON array
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Course c : listofCourses) {
-        JSONObject courseJson = new JSONObject();
-        courseJson.put("subject", c.getSubject());
-        courseJson.put("grade", c.getGrade());
-        jsonArray.put(courseJson);
+            JSONObject courseJson = new JSONObject();
+            courseJson.put("subject", c.getSubject());
+            courseJson.put("grade", c.getGrade());
+            jsonArray.put(courseJson);
         }
         return jsonArray;
-}
+    }
 
 // EFFECTS: returns extracurriculars as a JSON array
     private JSONArray extracurricularsToJson() {
-    JSONArray jsonArray = new JSONArray();
+        JSONArray jsonArray = new JSONArray();
         for (Extracurricular e : listofExtracurriculars) {
-        JSONObject extracurricularJson = new JSONObject();
-        extracurricularJson.put("name", e.getName());
-        extracurricularJson.put("type", e.getType());
-        extracurricularJson.put("hours", e.getHours());
-        jsonArray.put(extracurricularJson);
+            JSONObject extracurricularJson = new JSONObject();
+            extracurricularJson.put("name", e.getName());
+            extracurricularJson.put("type", e.getType());
+            extracurricularJson.put("hours", e.getHours());
+            jsonArray.put(extracurricularJson);
         }
         return jsonArray;
     }
