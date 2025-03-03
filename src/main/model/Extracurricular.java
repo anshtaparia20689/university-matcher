@@ -61,16 +61,7 @@ public class Extracurricular implements Writable {
         json.put("name", name);
         json.put("type", type);
         json.put("hours", hours);
-    return json;
-}
-
-
-
-
-
-
-
-
-    
+        return json;
+    }      
 
 }

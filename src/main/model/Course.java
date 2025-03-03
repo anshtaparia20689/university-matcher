@@ -40,8 +40,8 @@ public class Course implements Writable {
         JSONObject json = new JSONObject();
         json.put("subject", subject);
         json.put("grade", grade);
-    return json;
-}
+        return json;
+    }
 
 
 
