@@ -1,19 +1,32 @@
 package ui;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.*;
 
+import org.json.JSONObject;
+
 public class CollegeStudentApp {
+    private static final String JSON_STORE = "./data/CollegeStudentApp.json";  //saves data to the CollegeStudentApp json file
     private StudentList studentList; // studentList holds all the students needed
     private Scanner scanner; // Scans every line
     private List<University> listofUniversities; // holds all the university needed
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    
 
     // MODIFIES: this
     // EFFECTS: Initializes the student list, scanner, and university list.
-    public CollegeStudentApp() {
+    public CollegeStudentApp() throws FileNotFoundException {
         studentList = new StudentList();
         scanner = new Scanner(System.in);
         listofUniversities = new ArrayList<>();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
     
 
@@ -29,8 +42,10 @@ public class CollegeStudentApp {
             System.out.println("2. Edit Student Record");
             System.out.println("3. Add Univerisites");
             System.out.println("4. Edit Universities");
-            System.out.println("5. View");
-            System.out.println("6. Exit");
+            System.out.println("5. Save Data");
+            System.out.println("6. Load Data");
+            System.out.println("7. View");
+            System.out.println("8. Exit");
             System.out.print("Enter your choice: ");
 
             int choice = scanner.nextInt();
@@ -50,9 +65,15 @@ public class CollegeStudentApp {
                     editUniversity();
                     break;
                 case 5:
+                    saveProgram();
+                    break; 
+                case 6: 
+                    loadData();
+                    break;
+                case 7: 
                     displayMenu();
                     break;
-                case 6:
+                case 8:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -126,12 +147,9 @@ public class CollegeStudentApp {
                 addExtracurricularToStudent();
                 break;
             case 3: 
-                setStudentProgramChoice();
-                break;
-            case 4: 
                 deleteStudent(); 
                 break;
-            case 5:
+            case 4:
                 return;
             default:
                 System.out.println("Invalid choice. Please try again.");
@@ -144,9 +162,8 @@ public class CollegeStudentApp {
         System.out.println("\nWhat would you like to do?");
         System.out.println("1. Add Courses to a Student");
         System.out.println("2. Add Extracurricular to a Student");
-        System.out.println("3. Add Program to a Student");
-        System.out.println("4. Delete Student");
-        System.out.println("5. Exit");
+        System.out.println("3. Delete Student");
+        System.out.println("4. Exit");
         System.out.print("Enter your choice: ");
     }
 
@@ -229,50 +246,6 @@ public class CollegeStudentApp {
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: Sets the student's program choice if the university exists.
-    private void setStudentProgramChoice() {
-        System.out.print("Enter the student's name: ");
-        String studentName = scanner.nextLine();
-        Student student = studentList.findStudentByName(studentName);
-
-        if (student == null) {
-            System.out.println("Student not found.");
-            return;
-        }
-
-        System.out.print("Enter the university's name: ");
-        String name = scanner.nextLine();
-        University desiredUniversity = null;
-
-        for (University university : listofUniversities) {
-            if (university.getName().equalsIgnoreCase(name)) {
-                desiredUniversity = university;
-                break;
-            }
-        }
-
-        if (desiredUniversity == null) {
-            System.out.println(name + " doesn't exist.");
-        } else {
-            System.out.println(name + " exists."); 
-        }
-
-        getSuccessfulProgram(studentName, student, name, desiredUniversity);
-    }
-
-
-    private void getSuccessfulProgram(String studentName, Student student, String name, University desiredUniversity) {
-        System.out.print("Enter the program name: ");
-        String programName = scanner.nextLine();
-
-        boolean success = student.setProgramChoice(programName, desiredUniversity);
-        if (success) {
-            System.out.println(programName + " in " + name + " is set as " + studentName + "'s choice.");
-        } else {
-            System.out.println(programName + " does not exist at " + name + ".");
-        }
-    }
 
 // MODIFIES: this
 // EFFECTS: Removes a student from the student list if found.
@@ -543,6 +516,39 @@ public class CollegeStudentApp {
         System.err.println("Admission Rate changed to: " + admissionRate);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Saves the current state of the application to a JSON file.
+    private void saveProgram() {
+        try {
+            jsonWriter.open();
+            jsonWriter.writeAppState(studentList, listofUniversities);  // ✅ Save entire app state
+            jsonWriter.close();
+            System.out.println("Saved data to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+    
+    
+
+    // MODIFIES: this
+    // EFFECTS: Loads the application state from a JSON file.
+    private void loadData() {
+        try {
+            JSONObject appState = jsonReader.readAppState();
+            studentList = jsonReader.readStudentList(appState);
+            listofUniversities = jsonReader.readUniversities(appState);
+            System.out.println("Loaded from: " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+    
+    
+
+    
+
+
     // EFFECTS: Displays a menu for viewing students or universities.
     private void displayMenu() {
         while (true) {
@@ -554,7 +560,7 @@ public class CollegeStudentApp {
             scanner.nextLine();
 
             switch (choice) {
-                case 1:
+                case 1: 
                     viewAllStudents();
                     break;
                 case 2:
@@ -598,23 +604,24 @@ public class CollegeStudentApp {
         System.out.println("Student Details:");
         System.out.println("- Name: " + student.getName());
         System.out.println("- Grade: " + student.getGrade());
-        System.out.println("- Program Choice: " + student.getProgramChoice());
-
+    
         System.out.println("- Desired Universities:");
         for (University university : student.getUniversities()) {
-            System.out.println("  - " + university.getName() + " (" + university.getLocation() + ")");
+            System.out.println("  - " + university.getName());
         }
-
+    
         System.out.println("- Extracurricular Activities:");
         for (Extracurricular activity : student.getExtraCurricular()) {
-            System.out.println("  - " + activity.getName() + " (" + activity.getType() + ")");
+            System.out.println("  - " + activity.getName() + "(" + activity.getType() + ")"); 
         }
-
+    
         System.out.println("- Courses:");
         for (Course course : student.getCourses()) {
-            System.out.println("  - " + course.getSubject() + " (Grade: " + course.getGrade() + ")");
+            System.out.println("  - " + course.getSubject() + "(" + course.getGrade() + ")"); 
         }
     }
+    
+    
 
     // EFFECTS: Displays all universities.
     private void viewAllUniversities() {
