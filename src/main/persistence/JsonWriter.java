@@ -18,11 +18,13 @@ public class JsonWriter {
     private PrintWriter writer; // The writer used to write to the file
     private String destination; // The destination file path
 
+    // * Code is taken from the sample titeled JsonWriter *
     // EFFECTS: constructs writer to write to destination file
     public JsonWriter(String destination) {
         this.destination = destination;
     }
 
+    // * Code is taken from the sample titeled JsonWriter *
     // MODIFIES: this
     // EFFECTS: opens writer; throws FileNotFoundException if destination file cannot
     // be opened for writing
@@ -30,6 +32,7 @@ public class JsonWriter {
         writer = new PrintWriter(new File(destination));
     }
 
+    // * Code is taken from the sample titeled JsonWriter *
     // MODIFIES: this
     // EFFECTS: writes JSON representation of entire application state to file
     public void writeAppState(StudentList studentList, List<University> universities) {
@@ -43,6 +46,7 @@ public class JsonWriter {
 
         saveToFile(json.toString(TAB));
     }
+
 
     // EFFECTS: Converts student list to JSON array
     private JSONArray studentListToJson(StudentList studentList) {

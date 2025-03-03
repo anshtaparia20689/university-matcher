@@ -4,6 +4,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Represents a course with a subject name and a grade earned by a student.
 public class Course implements Writable {
 
     private String subject; // Subject of the Course

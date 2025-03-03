@@ -8,6 +8,8 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Represents a student with a name, grade, enrolled courses, extracurricular activities, 
+// desired universities, and a selected program choice.
 public class Student implements Writable {
 
     private String name; // name of the student

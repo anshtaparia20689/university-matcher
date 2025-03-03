@@ -7,6 +7,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Represents an extracurricular activity with a name, type, and associated participation hours.
 public class Extracurricular implements Writable {
     
 

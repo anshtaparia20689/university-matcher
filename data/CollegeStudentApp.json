@@ -1,0 +1,49 @@
+{
+    "courses": [
+        {
+            "subject": "Math",
+            "grade": 89
+        },
+        {
+            "subject": "CS",
+            "grade": 87
+        }
+    ],
+    "universities": [{
+        "admissionRate": 50,
+        "name": "UBC",
+        "location": "Vancouver",
+        "programs": [{
+            "university": "UBC",
+            "name": "CS",
+            "requiredGrade": 0,
+            "requiredCourses": []
+        }]
+    }],
+    "students": [{
+        "courses": [
+            {
+                "subject": "Math",
+                "grade": 89
+            },
+            {
+                "subject": "CS",
+                "grade": 87
+            }
+        ],
+        "universities": [{
+            "name": "UBC",
+            "location": "Vancouver"
+        }],
+        "grade": 0,
+        "name": "Ansh",
+        "extracurriculars": []
+    }],
+    "programs": [{
+        "university": "UBC",
+        "name": "CS",
+        "requiredGrade": 0,
+        "requiredCourses": []
+    }],
+    "extracurriculars": []
+}

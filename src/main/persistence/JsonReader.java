@@ -15,20 +15,23 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+// Represents a reader that reads student and university data from a JSON file 
+// and reconstructs corresponding objects.
 public class JsonReader {
     private String source;
 
+    // * Code is taken from the sample titeled JsonReader *
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
         this.source = source;
     }
 
-        // EFFECTS: reads the entire application state from file and returns it
+    // * Code is taken from the sample titeled JsonReader *
+    // EFFECTS: reads the entire application state from file and returns it
     public JSONObject readAppState() throws IOException {
         String jsonData = readFile(source);
         return new JSONObject(jsonData);
     }
-
 
     // EFFECTS: reads student list from file and returns it
     public StudentList readStudentList(JSONObject jsonObject) {
@@ -51,7 +54,7 @@ public class JsonReader {
         return universities;
     }
     
-
+    // * Code is taken from the sample titeled JsonReader *
     // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();

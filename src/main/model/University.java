@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Represents a university with a name, location, admission rate, and offered programs.
 public class University implements Writable {
 
     private String name; // Name of the university

@@ -8,6 +8,8 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
+// Represents a collection of students, allowing addition, removal, and retrieval 
+// of student records.
 public class StudentList implements Writable {
     private List<Student> listofStudent; // List of Students
 
