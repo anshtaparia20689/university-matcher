@@ -64,33 +64,33 @@ public class JsonWriter {
         return jsonArray;
     }
 
-// EFFECTS: returns all courses as a JSON array from the student list
-public JSONArray coursesToJson(StudentList studentList) {
-    JSONArray jsonArray = new JSONArray();
-    for (Student student : studentList.getStudentList()) {
-        for (Course course : student.getCourses()) {
-            JSONObject courseJson = new JSONObject();
-            courseJson.put("subject", course.getSubject());
-            courseJson.put("grade", course.getGrade());
-            jsonArray.put(courseJson);
+    // EFFECTS: returns all courses as a JSON array from the student list
+    public JSONArray coursesToJson(StudentList studentList) {
+        JSONArray jsonArray = new JSONArray();
+        for (Student student : studentList.getStudentList()) {
+            for (Course course : student.getCourses()) {
+                JSONObject courseJson = new JSONObject();
+                courseJson.put("subject", course.getSubject());
+                courseJson.put("grade", course.getGrade());
+                jsonArray.put(courseJson);
+            }
         }
+        return jsonArray;
     }
-    return jsonArray;
-}
 
-// EFFECTS: returns all extracurriculars as a JSON array from the student list
-public JSONArray extracurricularsToJson(StudentList studentList) {
-    JSONArray jsonArray = new JSONArray();
-    for (Student student : studentList.getStudentList()) {
-        for (Extracurricular extra : student.getExtraCurricular()) {
-            JSONObject extraJson = new JSONObject();
-            extraJson.put("name", extra.getName());
-            extraJson.put("type", extra.getType());
-            jsonArray.put(extraJson);
+    // EFFECTS: returns all extracurriculars as a JSON array from the student list
+    public JSONArray extracurricularsToJson(StudentList studentList) {
+        JSONArray jsonArray = new JSONArray();
+        for (Student student : studentList.getStudentList()) {
+            for (Extracurricular extra : student.getExtraCurricular()) {
+                JSONObject extraJson = new JSONObject();
+                extraJson.put("name", extra.getName());
+                extraJson.put("type", extra.getType());
+                jsonArray.put(extraJson);
+            }
         }
+        return jsonArray;
     }
-    return jsonArray;
-}
 
 
     // EFFECTS: returns universities in this application as a JSON array

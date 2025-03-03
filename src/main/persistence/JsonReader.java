@@ -4,11 +4,6 @@ import model.University;
 import model.Program;
 import model.StudentList;
 import model.Student;
-import model.Course;
-import model.Extracurricular;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -31,9 +26,8 @@ public class JsonReader {
         // EFFECTS: reads the entire application state from file and returns it
     public JSONObject readAppState() throws IOException {
         String jsonData = readFile(source);
-        System.out.println("🔍 DEBUG: Successfully read JSON data: " + jsonData);
         return new JSONObject(jsonData);
-}
+    }
 
 
     // EFFECTS: reads student list from file and returns it
@@ -131,18 +125,18 @@ public class JsonReader {
 
 // EFFECTS: Parses a student from JSON and adds it to the student list
     private void addStudent(StudentList studentList, JSONObject jsonObject) {
-    String name = jsonObject.getString("name");
-    double grade = jsonObject.optDouble("grade", 0.0);
-    
-    studentList.addStudent(name);
+        String name = jsonObject.getString("name");
+        double grade = jsonObject.optDouble("grade", 0.0);
+        
+        studentList.addStudent(name);
 
-    Student student = studentList.findStudentByName(name);
+        Student student = studentList.findStudentByName(name);
 
-    student.changeGrade(grade);
-    addUniversitiesToStudent(student, jsonObject);
-    addCoursesToStudent(student, jsonObject);
-    addExtracurricularsToStudent(student, jsonObject);
-}
+        student.changeGrade(grade);
+        addUniversitiesToStudent(student, jsonObject);
+        addCoursesToStudent(student, jsonObject);
+        addExtracurricularsToStudent(student, jsonObject);
+    }
 
 
     // EFFECTS: parses and adds universities to a student

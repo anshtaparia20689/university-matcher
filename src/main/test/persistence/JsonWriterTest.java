@@ -6,8 +6,6 @@ import model.University;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import model.Program;
-import model.Course;
-import model.Extracurricular;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -78,55 +76,55 @@ class JsonWriterTest extends JsonTest {
 
     @Test
     void testProgramsToJson() {
-    University university = new University("UBC", "Vancouver");
-    Program program1 = new Program("Computer Science", university);
-    program1.setRequirements(85.0);
-    program1.setExtracurricularRequirement("Academic");
+        University university = new University("UBC", "Vancouver");
+        Program program1 = new Program("Computer Science", university);
+        program1.setRequirements(85.0);
+        program1.setExtracurricularRequirement("Academic");
 
-    Program program2 = new Program("Arts", university);
-    program2.setRequirements(75.0);
-    program2.setExtracurricularRequirement("Arts");
+        Program program2 = new Program("Arts", university);
+        program2.setRequirements(75.0);
+        program2.setExtracurricularRequirement("Arts");
 
-    university.addProgram(program1.getName());
-    university.addProgram(program2.getName());
+        university.addProgram(program1.getName());
+        university.addProgram(program2.getName());
 
-    List<University> universities = new ArrayList<>();
-    universities.add(university);
+        List<University> universities = new ArrayList<>();
+        universities.add(university);
 
-    JsonWriter writer = new JsonWriter("./data/test.json");
-    JSONArray programsJson = writer.programsToJson(universities);
+        JsonWriter writer = new JsonWriter("./data/test.json");
+        JSONArray programsJson = writer.programsToJson(universities);
 
-    assertEquals(2, programsJson.length());
+        assertEquals(2, programsJson.length());
 
     }
 
     
     @Test
     void testCoursesToJson() {
-    Student student = new Student("John Doe");
-    student.addCourse("Math", 90.0);
-    student.addCourse("Physics", 85.0);
+        Student student = new Student("John Doe");
+        student.addCourse("Math", 90.0);
+        student.addCourse("Physics", 85.0);
 
-    StudentList studentList = new StudentList();
-    studentList.addStudent(student.getName());
-    Student foundStudent = studentList.findStudentByName("John Doe");
-    assertNotNull(foundStudent, "Student should exist in the list");
-    
-    foundStudent.addCourse("Math", 90.0);
-    foundStudent.addCourse("Physics", 85.0);
+        StudentList studentList = new StudentList();
+        studentList.addStudent(student.getName());
+        Student foundStudent = studentList.findStudentByName("John Doe");
+        assertNotNull(foundStudent, "Student should exist in the list");
+        
+        foundStudent.addCourse("Math", 90.0);
+        foundStudent.addCourse("Physics", 85.0);
 
-    JsonWriter writer = new JsonWriter("./data/test.json");
-    JSONArray coursesJson = writer.coursesToJson(studentList);
+        JsonWriter writer = new JsonWriter("./data/test.json");
+        JSONArray coursesJson = writer.coursesToJson(studentList);
 
-    assertEquals(2, coursesJson.length());
+        assertEquals(2, coursesJson.length());
 
-    JSONObject course1Json = coursesJson.getJSONObject(0);
-    assertEquals("Math", course1Json.getString("subject"));
-    assertEquals(90.0, course1Json.getDouble("grade"));
+        JSONObject course1Json = coursesJson.getJSONObject(0);
+        assertEquals("Math", course1Json.getString("subject"));
+        assertEquals(90.0, course1Json.getDouble("grade"));
 
-    JSONObject course2Json = coursesJson.getJSONObject(1);
-    assertEquals("Physics", course2Json.getString("subject"));
-    assertEquals(85.0, course2Json.getDouble("grade"));
+        JSONObject course2Json = coursesJson.getJSONObject(1);
+        assertEquals("Physics", course2Json.getString("subject"));
+        assertEquals(85.0, course2Json.getDouble("grade"));
     }
 
 

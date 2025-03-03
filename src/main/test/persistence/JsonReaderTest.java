@@ -5,8 +5,6 @@ import model.StudentList;
 import model.University;
 import persistence.JsonReader;
 import model.Program;
-import model.Course;
-import model.Extracurricular;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.Test;
@@ -39,7 +37,9 @@ class JsonReaderTest extends JsonTest {
         } catch (IOException e) {
             fail("IOException: Unable to read empty JSON file.");
         }
-    }    @Test
+    }    
+    
+    @Test
     void testReaderUniversities() {
         JsonReader reader = new JsonReader("./data/testReaderUniversities.json");
         try {
@@ -72,66 +72,67 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderCourses() {
-    JsonReader reader = new JsonReader("./data/testReaderCourses.json");
-    try {
-        JSONObject jsonObject = reader.readAppState();
-        StudentList studentList = reader.readStudentList(jsonObject);
-        List<Student> students = studentList.getStudentList();
-        assertEquals(0, students.size()); 
-    } catch (IOException e) {
-        fail("IOException: Unable to read JSON file with courses.");
+        JsonReader reader = new JsonReader("./data/testReaderCourses.json");
+        try {
+            JSONObject jsonObject = reader.readAppState();
+            StudentList studentList = reader.readStudentList(jsonObject);
+            List<Student> students = studentList.getStudentList();
+            assertEquals(0, students.size()); 
+        } catch (IOException e) {
+            fail("IOException: Unable to read JSON file with courses.");
+        }
     }
-}
 
-@Test
-void testReaderExtracurriculars() {
-JsonReader reader = new JsonReader("./data/testReaderExtracurriculars.json");
-try {
-    JSONObject jsonObject = reader.readAppState();
-    StudentList studentList = reader.readStudentList(jsonObject);
-    List<Student> students = studentList.getStudentList();
-    assertEquals(0, students.size()); // No students in this JSON
-    } catch (IOException e) {
-    fail("IOException: Unable to read JSON file with extracurriculars.");
-}   
-}
-@Test
+    @Test
+    void testReaderExtracurriculars() {
+        JsonReader reader = new JsonReader("./data/testReaderExtracurriculars.json");
+        try {
+            JSONObject jsonObject = reader.readAppState();
+            StudentList studentList = reader.readStudentList(jsonObject);
+            List<Student> students = studentList.getStudentList();
+            assertEquals(0, students.size()); // No students in this JSON
+        } catch (IOException e) {
+            fail("IOException: Unable to read JSON file with extracurriculars.");
+        }   
+    }
+
+    @Test
     void testReaderStudentWithUniversitiesCoursesExtracurriculars() {
-    JsonReader reader = new JsonReader("./data/testReaderStudentWithUniversitiesCoursesExtracurriculars.json");
-    try {
-        JSONObject jsonObject = reader.readAppState();
-        StudentList studentList = reader.readStudentList(jsonObject);
-        List<Student> students = studentList.getStudentList();
-        assertEquals(1, students.size());
-        Student student = students.get(0);
-        checkStudent("John Doe", 85.0, student);
-        assertEquals(2, student.getUniversities().size());
-        checkUniversity("UBC", "Vancouver", student.getUniversities().get(0));
-        checkUniversity("SFU", "Burnaby", student.getUniversities().get(1));
-        assertEquals(1, student.getCourses().size());
-        checkCourse("Math", 90.0, student.getCourses().get(0));
-        assertEquals(1, student.getExtraCurricular().size());
-        checkExtracurricular("Basketball", "Sports", student.getExtraCurricular().get(0));
-    } catch (IOException e) {
-        fail("IOException: Unable to read JSON file with student having universities, courses, and extracurriculars.");
+        JsonReader reader = new JsonReader("./data/testReaderStudentWithUniversitiesCoursesExtracurriculars.json");
+        try {
+            JSONObject jsonObject = reader.readAppState();
+            StudentList studentList = reader.readStudentList(jsonObject);
+            List<Student> students = studentList.getStudentList();
+            assertEquals(1, students.size());
+            Student student = students.get(0);
+            checkStudent("John Doe", 85.0, student);
+            assertEquals(2, student.getUniversities().size());
+            checkUniversity("UBC", "Vancouver", student.getUniversities().get(0));
+            checkUniversity("SFU", "Burnaby", student.getUniversities().get(1));
+            assertEquals(1, student.getCourses().size());
+            checkCourse("Math", 90.0, student.getCourses().get(0));
+            assertEquals(1, student.getExtraCurricular().size());
+            checkExtracurricular("Basketball", "Sports", student.getExtraCurricular().get(0));
+        } catch (IOException e) {
+            fail("IOException: Unable to read JSON file.");
+        }
     }
-}
 
-@Test
-void testReaderProgramWithRequiredCourses() {
-    JsonReader reader = new JsonReader("./data/testReaderProgramWithRequiredCourses.json");
-    try {
-        JSONObject jsonObject = reader.readAppState();
-        List<University> universities = reader.readUniversities(jsonObject);
-        assertEquals(1, universities.size());
+    @Test
+    void testReaderProgramWithRequiredCourses() {
+        JsonReader reader = new JsonReader("./data/testReaderProgramWithRequiredCourses.json");
+        try {
+            JSONObject jsonObject = reader.readAppState();
+            List<University> universities = reader.readUniversities(jsonObject);
+            assertEquals(1, universities.size());
 
-        University ubc = universities.get(0);
-        assertEquals(1, ubc.getPrograms().size());
+            University ubc = universities.get(0);
+            assertEquals(1, ubc.getPrograms().size());
 
-        Program program = ubc.getPrograms().get(0);
-        assertEquals("Computer Science", program.getName());
-    } catch (IOException e) {
-        fail("IOException: Unable to read JSON file with program and required courses.");
+            Program program = ubc.getPrograms().get(0);
+            assertEquals("Computer Science", program.getName());
+        } catch (IOException e) {
+            fail("IOException: Unable to read JSON file with program and required courses.");
+        }
     }
-}
 }
