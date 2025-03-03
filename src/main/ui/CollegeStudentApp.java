@@ -11,7 +11,7 @@ import java.util.*;
 import org.json.JSONObject;
 
 public class CollegeStudentApp {
-    private static final String JSON_STORE = "./data/CollegeStudentApp.json";  //saves data to the CollegeStudentApp json file
+    private static final String JSON_STORE = "./data/CollegeStudentApp.json"; //saves data to the CollegeStudentApp
     private StudentList studentList; // studentList holds all the students needed
     private Scanner scanner; // Scans every line
     private List<University> listofUniversities; // holds all the university needed

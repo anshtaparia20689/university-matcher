@@ -66,17 +66,15 @@ public class StudentList implements Writable {
         JSONObject json = new JSONObject();
         json.put("students", studentsToJson());
         return json;
-}
+    }
 
-// EFFECTS: returns students as a JSON array
-private JSONArray studentsToJson() {
+    // EFFECTS: returns students as a JSON array
+    private JSONArray studentsToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Student s : listofStudent) {
-        jsonArray.put(s.toJson());
+            jsonArray.put(s.toJson());
+        }
+        return jsonArray;
     }
-    return jsonArray;
-}
-
-
 
 }

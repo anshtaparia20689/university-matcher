@@ -6,7 +6,6 @@ import model.Program;
 import model.Course;
 import model.Extracurricular;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class JsonTest {
     // EFFECTS: Checks if the given Student matches expected values
