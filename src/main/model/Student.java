@@ -3,11 +3,15 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Student {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Student implements Writable {
 
     private String name; // name of the student
     private double grade; // grade of the student
-    private Program setProgram; // desired program that student wants to get into
     private List<University> listofUniversities; // universities the student wants to get into
     private List<Extracurricular> listofExtracurriculars; // extracurriculars the student has
     private List<Course> listofCourses; // courses the student is taking
@@ -18,7 +22,6 @@ public class Student {
     public Student(String name) {
         this.name = name; 
         this.grade = 0.0;
-        this.setProgram = null;  
         listofCourses = new ArrayList<>();
         listofUniversities = new ArrayList<>();
         listofExtracurriculars = new ArrayList<>();
@@ -88,18 +91,6 @@ public class Student {
     public void changeGrade(double newGrade) {
         this.grade = newGrade; 
     }
-
-    // MODIFIES: this 
-    // EFFECTS: Sets a program choice if it is valid in the university
-    public boolean setProgramChoice(String program, University university) {
-        Program newProgram = new Program(program, university);
-        
-        if (university.isThereProgram(program)) {
-            this.setProgram = newProgram;
-            return true; 
-        }
-        return false; 
-    }
     
     // REQUIRES: All course grades >= 0.0
     // MODIFIES: this
@@ -150,23 +141,69 @@ public class Student {
         return grade;
     }
 
-    // EFFECTS: Returns the list of universities the student is interested in
-    public List<University> getUniversities() {
-        return new ArrayList<>(listofUniversities); 
+// EFFECTS: Returns the list of universities the student is interested in
+public List<University> getUniversities() {
+    return listofUniversities; 
+}
+
+// EFFECTS: Returns the list of extracurriculars the student is involved in
+public List<Extracurricular> getExtraCurricular() {
+    return listofExtracurriculars; 
+}
+
+// EFFECTS: Returns the list of courses the student is taking
+public List<Course> getCourses() {
+    return listofCourses;  
+}
+
+
+
+    @Override
+public JSONObject toJson() {
+    JSONObject json = new JSONObject();
+    json.put("name", name);
+    json.put("grade", grade);
+    json.put("universities", universitiesToJson());
+    json.put("courses", coursesToJson());
+    json.put("extracurriculars", extracurricularsToJson());
+    return json;
+}
+
+// EFFECTS: returns universities as a JSON array
+private JSONArray universitiesToJson() {
+    JSONArray jsonArray = new JSONArray();
+    for (University u : listofUniversities) {
+        JSONObject universityJson = new JSONObject();
+        universityJson.put("name", u.getName());
+        universityJson.put("location", u.getLocation());
+        jsonArray.put(universityJson);
+    }
+    return jsonArray;
+}
+
+// EFFECTS: returns courses as a JSON array
+    private JSONArray coursesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Course c : listofCourses) {
+        JSONObject courseJson = new JSONObject();
+        courseJson.put("subject", c.getSubject());
+        courseJson.put("grade", c.getGrade());
+        jsonArray.put(courseJson);
+        }
+        return jsonArray;
+}
+
+// EFFECTS: returns extracurriculars as a JSON array
+    private JSONArray extracurricularsToJson() {
+    JSONArray jsonArray = new JSONArray();
+        for (Extracurricular e : listofExtracurriculars) {
+        JSONObject extracurricularJson = new JSONObject();
+        extracurricularJson.put("name", e.getName());
+        extracurricularJson.put("type", e.getType());
+        extracurricularJson.put("hours", e.getHours());
+        jsonArray.put(extracurricularJson);
+        }
+        return jsonArray;
     }
 
-    // EFFECTS: Returns the list of extracurriculars the student is involved in
-    public List<Extracurricular> getExtraCurricular() {
-        return new ArrayList<>(listofExtracurriculars); 
-    }
-
-    // EFFECTS: Returns the list of courses the student is taking
-    public List<Course> getCourses() {
-        return new ArrayList<>(listofCourses);  
-    }
-
-    // EFFECTS: Returns the program choice of the student
-    public Program getProgramChoice() {
-        return setProgram;
-    }
 }
