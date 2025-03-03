@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -108,4 +110,41 @@ public class UniversityTest {
         assertEquals("Computer Science", programs.get(0).getName());
         assertEquals("Arts", programs.get(1).getName());
     }
+    @Test
+    void testToJson() {
+    University university = new University("MIT", "Boston");
+    university.addProgram("AI");
+
+    JSONObject json = university.toJson();
+    assertEquals("MIT", json.getString("name"));
+    assertEquals("Boston", json.getString("location"));
+
+    JSONArray programsArray = json.getJSONArray("programs");
+    assertEquals(1, programsArray.length());
+    }
+
+    @Test
+    void testUniversitiesToJson() {
+    University university1 = new University("Harvard", "USA");
+    University university2 = new University("MIT", "USA");
+    Student student = new Student("John");
+
+    student.addUniversity(university1);
+    student.addUniversity(university2);
+
+    JSONObject json = student.toJson();
+    JSONArray universitiesArray = json.getJSONArray("universities");
+
+    assertEquals(2, universitiesArray.length());
+
+    JSONObject universityJson1 = universitiesArray.getJSONObject(0);
+    assertEquals("Harvard", universityJson1.getString("name"));
+    assertEquals("USA", universityJson1.getString("location"));
+
+    JSONObject universityJson2 = universitiesArray.getJSONObject(1);
+    assertEquals("MIT", universityJson2.getString("name"));
+    assertEquals("USA", universityJson2.getString("location"));
+}
+
+
 }
