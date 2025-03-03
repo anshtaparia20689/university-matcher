@@ -3,7 +3,12 @@ package model;
 import java.util.Arrays;
 import java.util.List;
 
-public class Extracurricular {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Extracurricular implements Writable {
+    
 
     private String name; // Name of Activity
     private String type; // The type of activity is it
@@ -49,6 +54,22 @@ public class Extracurricular {
     public int getHours() {
         return hours; 
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("type", type);
+        json.put("hours", hours);
+    return json;
+}
+
+
+
+
+
+
+
 
     
 

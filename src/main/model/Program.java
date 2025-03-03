@@ -3,7 +3,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Program {
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
+public class Program implements Writable {
 
     private String programName; 
     private University university; 
@@ -88,4 +92,30 @@ public class Program {
     public List<Course> getRequiredCourses() {
         return new ArrayList<>(courseRequirement);  
     }
+
+    @Override
+public JSONObject toJson() {
+    JSONObject json = new JSONObject();
+    json.put("name", programName);
+    json.put("requiredGrade", grade);
+    json.put("requiredActivityType", activityType);
+    json.put("university", university.getName());
+    json.put("requiredCourses", coursesToJson());
+    return json;
+}
+
+// EFFECTS: returns required courses in this program as a JSON array
+private JSONArray coursesToJson() {
+    JSONArray jsonArray = new JSONArray();
+    for (Course c : courseRequirement) {
+        JSONObject courseJson = new JSONObject();
+        courseJson.put("subject", c.getSubject());
+        courseJson.put("grade", c.getGrade());
+        jsonArray.put(courseJson);
+    }
+    return jsonArray;
+}
+
+
+
 }

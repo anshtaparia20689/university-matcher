@@ -1,6 +1,10 @@
 package model;
 
-public class Course {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Course implements Writable {
 
     private String subject; // Subject of the Course
     private double grade;  // given grade to that course 
@@ -30,6 +34,19 @@ public class Course {
     public double getGrade() {
         return grade; 
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("subject", subject);
+        json.put("grade", grade);
+    return json;
+}
+
+
+
+
+
 
     
 
