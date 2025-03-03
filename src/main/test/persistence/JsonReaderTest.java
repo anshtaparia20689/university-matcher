@@ -21,7 +21,7 @@ class JsonReaderTest extends JsonTest {
             StudentList studentList = reader.readStudentList(reader.readAppState());
             fail("IOException expected");
         } catch (IOException e) {
-           
+            fail("Read for NonExistent File");
         }
     }
 
