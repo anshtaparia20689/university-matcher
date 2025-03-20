@@ -20,4 +20,8 @@ The primary users of this application will be college counselors, high school st
 
 - As a user, I want to be able to recieve an option to **load** my saved program or start a new one.  
 
+- As a user, I want to be able to **add** multiple statistics to a student that would be displayed on the screen. 
+
+- As a user, I want to be able to **load** data that has previously saved as soon as the application is opened.  
+
 
