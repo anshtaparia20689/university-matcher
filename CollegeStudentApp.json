@@ -1,0 +1,38 @@
+{
+    "universities": [
+        {
+            "admissionRate": 89,
+            "name": "UBC",
+            "location": "Vancouver",
+            "programs": [{
+                "university": "UBC",
+                "name": "CS",
+                "requiredGrade": 0,
+                "requiredCourses": []
+            }]
+        },
+        {
+            "admissionRate": 0,
+            "name": "SFU",
+            "location": "Vancouver",
+            "programs": []
+        }
+    ],
+    "students": [{
+        "courses": [{
+            "subject": "Math",
+            "grade": 87
+        }],
+        "universities": [{
+            "name": "UBC",
+            "location": "Vancouver"
+        }],
+        "grade": 0,
+        "name": "Sudi",
+        "extracurriculars": [{
+            "hours": 0,
+            "name": "J",
+            "type": "Sports"
+        }]
+    }]
+}

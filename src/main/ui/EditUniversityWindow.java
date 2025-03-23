@@ -1,3 +1,4 @@
+// Represents the window for editing a university’s admission rate and adding new programs
 package ui;
 
 import model.*;
@@ -5,19 +6,17 @@ import model.*;
 import javax.swing.*;
 import java.awt.*;
 
-// Represents the window for editing a university’s name, location, or admission rate
 public class EditUniversityWindow extends JDialog {
 
     private JTextField universityNameField;       // field for entering the university name
-    private JTextField newNameField;              // field for entering the new university name
-    private JTextField newLocationField;          // field for entering the new university location
     private JTextField newAdmissionRateField;     // field for entering the new admission rate
+    private JTextField programNameField;          // field for entering the new program name
 
     // EFFECTS: constructs the Edit University popup dialog and displays it
     public EditUniversityWindow() {
         setTitle("Edit University");
-        setSize(400, 250);
-        setLayout(new GridLayout(5, 2));
+        setSize(400, 200);
+        setLayout(new GridLayout(4, 2));
         setModal(true);
         setLocationRelativeTo(null);
 
@@ -30,21 +29,17 @@ public class EditUniversityWindow extends JDialog {
     // MODIFIES: this
     // EFFECTS: sets up the input fields for university editing
     private void setupInputFields() {
-        add(new JLabel("Current University Name:"));
+        add(new JLabel("University Name:"));
         universityNameField = new JTextField();
         add(universityNameField);
-
-        add(new JLabel("New Name:"));
-        newNameField = new JTextField();
-        add(newNameField);
-
-        add(new JLabel("New Location:"));
-        newLocationField = new JTextField();
-        add(newLocationField);
 
         add(new JLabel("New Admission Rate (%):"));
         newAdmissionRateField = new JTextField();
         add(newAdmissionRateField);
+
+        add(new JLabel("New Program Name:"));
+        programNameField = new JTextField();
+        add(programNameField);
     }
 
     // MODIFIES: this
@@ -60,50 +55,42 @@ public class EditUniversityWindow extends JDialog {
     }
 
     // MODIFIES: selected university
-    // EFFECTS: updates the university information if valid
-        private void handleUpdate() {
-            String currentName = universityNameField.getText();
-            University university = findUniversityByName(currentName);
-        
-            if (university != null) {
-                String newName = newNameField.getText();
-                String newLocation = newLocationField.getText();
+    // EFFECTS: updates admission rate and adds a new program if valid
+    private void handleUpdate() {
+        String name = universityNameField.getText();
+        University university = findUniversityByName(name);
+
+        if (university != null) {
+            try {
                 String newRateText = newAdmissionRateField.getText();
-        
-                // Create a new university if name or location is changing
-                if (!newName.isEmpty() || !newLocation.isEmpty()) {
-                    String finalName = newName.isEmpty() ? university.getName() : newName;
-                    String finalLocation = newLocation.isEmpty() ? university.getLocation() : newLocation;
-        
-                    University newUniversity = new University(finalName, finalLocation);
-                    newUniversity.changeAdmissionRate(university.getAdmissionRate());
-        
-                    for (Program p : university.getPrograms()) {
-                        newUniversity.addProgram(p.getName());
-                    }
-        
-                    CollegeStudentAppUI.getuniversityList().remove(university);
-                    CollegeStudentAppUI.getuniversityList().add(newUniversity);
-
-
-        
-                    university = newUniversity; 
+                if (!newRateText.isEmpty()) {
+                    double rate = Double.parseDouble(newRateText);
+                    university.changeAdmissionRate(rate);
                 }
-        
-                try {
-                    if (!newRateText.isEmpty()) {
-                        double rate = Double.parseDouble(newRateText);
-                        university.changeAdmissionRate(rate);
-                    }
-                    JOptionPane.showMessageDialog(this, "University updated successfully.");
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(this, "Invalid admission rate.");
-                }
-            } else {
-                JOptionPane.showMessageDialog(this, "University not found.");
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid admission rate.");
+                return;
+            }
+
+            addProgramToUniversity(university);
+            JOptionPane.showMessageDialog(this, "University updated successfully.");
+        } else {
+            JOptionPane.showMessageDialog(this, "University not found.");
+        }
+    }
+
+    // MODIFIES: university
+    // EFFECTS: adds a new program to the university if it doesn't already exist
+    private void addProgramToUniversity(University university) {
+        String programName = programNameField.getText();
+        if (!programName.isEmpty()) {
+            boolean added = university.addProgram(programName);
+            if (!added) {
+                JOptionPane.showMessageDialog(this, "Program already exists.");
             }
         }
-    
+    }
+
     // REQUIRES: university must exist in the global list
     // EFFECTS: finds the university by name
     private University findUniversityByName(String name) {
@@ -115,6 +102,3 @@ public class EditUniversityWindow extends JDialog {
         return null;
     }
 }
-
-
-

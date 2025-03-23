@@ -64,7 +64,7 @@ public class EditStudentWindow extends JDialog {
         add(closeButton);
     }
 
-    // MODIFIES: student object in student list
+    // MODIFIES: this
     // EFFECTS: updates course and extracurricular data for the student if found
     private void handleUpdate() {
         String name = studentNameField.getText();
@@ -87,7 +87,7 @@ public class EditStudentWindow extends JDialog {
         }
     }
 
-    // MODIFIES: student
+    // MODIFIES: this
     // EFFECTS: adds extracurricular to student if valid
     private void updateExtracurricular(Student student, String name, String type) {
         if (!name.isEmpty() && !type.isEmpty()) {

@@ -18,12 +18,13 @@ class JsonReaderTest extends JsonTest {
     void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            StudentList studentList = reader.readStudentList(reader.readAppState());
-            fail("IOException expected");
+            reader.readStudentList(reader.readAppState());
+            fail("Expected IOException to be thrown");
         } catch (IOException e) {
-            fail("Read for NonExistent File");
+            // Test passes, do nothing
         }
     }
+    
 
     @Test
     void testReaderEmptyCollegeApp() {
