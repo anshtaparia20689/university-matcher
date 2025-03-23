@@ -16,25 +16,85 @@ public class EditStudentWindow extends JDialog {
 
     // EFFECTS: constructs the Edit Student popup dialog and displays it
     public EditStudentWindow() {
+        setTitle("Edit Student Record");
+        setSize(500, 300);
+        setLayout(new GridLayout(6, 2));
+        setModal(true);
+        setLocationRelativeTo(null);
+
+        setupInputFields();
+        setupButtons();
+
+        setVisible(true);
     }
 
     // MODIFIES: this
     // EFFECTS: sets up the student/course/extracurricular input fields
     private void setupInputFields() {
+        add(new JLabel("Student Name:"));
+        studentNameField = new JTextField();
+        add(studentNameField);
+
+        add(new JLabel("New Course Name:"));
+        newCourseField = new JTextField();
+        add(newCourseField);
+
+        add(new JLabel("New Grade:"));
+        newGradeField = new JTextField();
+        add(newGradeField);
+
+        add(new JLabel("Extracurricular Name:"));
+        extracurricularNameField = new JTextField();
+        add(extracurricularNameField);
+
+        add(new JLabel("Extracurricular Type:"));
+        extracurricularTypeField = new JTextField();
+        add(extracurricularTypeField);
     }
 
     // MODIFIES: this
     // EFFECTS: sets up the Update and Close buttons with their listeners
     private void setupButtons() {
+        JButton updateButton = new JButton("Update");
+        updateButton.addActionListener(e -> handleUpdate());
+        add(updateButton);
+
+        JButton closeButton = new JButton("Close");
+        closeButton.addActionListener(e -> dispose());
+        add(closeButton);
     }
 
     // MODIFIES: student object in student list
     // EFFECTS: updates course and extracurricular data for the student if found
     private void handleUpdate() {
+        String name = studentNameField.getText();
+        String course = newCourseField.getText();
+        String extraName = extracurricularNameField.getText();
+        String extraType = extracurricularTypeField.getText();
+
+        Student student = new CollegeStudentAppUI(false).getStudentList().findStudentByName(name);
+        if (student != null) {
+            try {
+                double grade = Double.parseDouble(newGradeField.getText());
+                student.addCourse(course, grade);
+                updateExtracurricular(student, extraName, extraType);
+                JOptionPane.showMessageDialog(this, "Student record updated.");
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid grade value.");
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Student not found.");
+        }
     }
 
     // MODIFIES: student
     // EFFECTS: adds extracurricular to student if valid
     private void updateExtracurricular(Student student, String name, String type) {
+        if (!name.isEmpty() && !type.isEmpty()) {
+            boolean added = student.addExtraCurricular(name, type);
+            if (!added) {
+                JOptionPane.showMessageDialog(this, "Invalid extracurricular type.");
+            }
+        }
     }
 }
