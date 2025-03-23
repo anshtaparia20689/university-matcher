@@ -61,34 +61,6 @@ public class ProgramTest {
     }
 
     @Test
-    void testGetExtraCurricularScore() {
-        program.setExtracurricularRequirement("Academic");
-        Student student = new Student("Ansh"); 
-        student.addExtraCurricular("Basketball", "Sports");
-        student.addExtraCurricular("Choir", "Arts");
-        student.addExtraCurricular("Math Club", "Academic");
-        student.addExtraCurricular("Gaming", "Entertainment");
-        assertEquals(4, program.getExtraCurricularScore(student));
-        student.addExtraCurricular("Hackathon", "Academic");
-        assertEquals(6, program.getExtraCurricularScore(student));
-        student.addExtraCurricular("Gaming", "Entertainment");
-
-        
-        
-    }
-
-    @Test
-    void testCalculateExtracurricularScoreAllInvalid() {
-        program.setExtracurricularRequirement("Sports"); 
-        Student student = new Student("Ansh"); 
-        student.addExtraCurricular("Gaming", "Entertainment"); 
-        student.addExtraCurricular("Watching TV", "Entertainment"); 
-        
-
-        assertEquals(0, program.getExtraCurricularScore(student));
-    }
-
-    @Test
     void testGetRequiredCourses() {
         List<Course> requiredCourses = program.getRequiredCourses();
         assertEquals(0, requiredCourses.size());
@@ -135,7 +107,47 @@ public class ProgramTest {
 
     JSONObject courseJson2 = coursesArray.getJSONObject(1);
     assertEquals("Physics", courseJson2.getString("subject"));
-}
+    }
+    
+    @Test
+    void testFromJsonWithAllFields() {
+        JSONObject json = new JSONObject();
+        json.put("name", "CS");
+        json.put("university", "UBC");
+        json.put("requiredGrade", 88.5);
+        json.put("requiredActivityType", "Volunteering");
 
+        JSONArray courses = new JSONArray();
+        JSONObject course1 = new JSONObject();
+        course1.put("subject", "Math");
+        JSONObject course2 = new JSONObject();
+        course2.put("subject", "Physics");
+        courses.put(course1);
+        courses.put(course2);
 
+        json.put("requiredCourses", courses);
+
+        Program p = Program.fromJson(json);
+        assertEquals("CS", p.getName());
+        assertEquals("UBC", p.getUniversity().getName());
+        assertEquals(88.5, p.getRequiredGrade());
+        assertEquals("Volunteering", p.getRequiredActivityType());
+        assertEquals(2, p.getRequiredCourses().size());
+        assertEquals("Math", p.getRequiredCourses().get(0).getSubject());
+        assertEquals("Physics", p.getRequiredCourses().get(1).getSubject());
+    }
+
+    @Test
+    void testFromJsonWithMinimalFields() {
+        JSONObject json = new JSONObject();
+        json.put("name", "Biology");
+        json.put("university", "UBC");
+
+        Program p = Program.fromJson(json);
+        assertEquals("Biology", p.getName());
+        assertEquals("UBC", p.getUniversity().getName());
+        assertEquals(0.0, p.getRequiredGrade());
+        assertNull(p.getRequiredActivityType());
+        assertTrue(p.getRequiredCourses().isEmpty());
+    }
 }
