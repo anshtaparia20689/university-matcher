@@ -125,26 +125,96 @@ public class UniversityTest {
 
     @Test
     void testUniversitiesToJson() {
-    University university1 = new University("Harvard", "USA");
-    University university2 = new University("MIT", "USA");
-    Student student = new Student("John");
+        University university1 = new University("Harvard", "USA");
+        University university2 = new University("MIT", "USA");
+        Student student = new Student("John");
 
-    student.addUniversity(university1);
-    student.addUniversity(university2);
+        student.addUniversity(university1);
+        student.addUniversity(university2);
 
-    JSONObject json = student.toJson();
-    JSONArray universitiesArray = json.getJSONArray("universities");
+        JSONObject json = student.toJson();
+        JSONArray universitiesArray = json.getJSONArray("universities");
 
-    assertEquals(2, universitiesArray.length());
+        assertEquals(2, universitiesArray.length());
 
-    JSONObject universityJson1 = universitiesArray.getJSONObject(0);
-    assertEquals("Harvard", universityJson1.getString("name"));
-    assertEquals("USA", universityJson1.getString("location"));
+        JSONObject universityJson1 = universitiesArray.getJSONObject(0);
+        assertEquals("Harvard", universityJson1.getString("name"));
+        assertEquals("USA", universityJson1.getString("location"));
 
-    JSONObject universityJson2 = universitiesArray.getJSONObject(1);
-    assertEquals("MIT", universityJson2.getString("name"));
-    assertEquals("USA", universityJson2.getString("location"));
-}
+        JSONObject universityJson2 = universitiesArray.getJSONObject(1);
+        assertEquals("MIT", universityJson2.getString("name"));
+        assertEquals("USA", universityJson2.getString("location"));
+    }
+
+    @Test
+    void testFromJsonWithPrograms() {
+        JSONObject json = new JSONObject();
+        json.put("name", "Stanford");
+        json.put("location", "California");
+        json.put("admissionRate", 6.5);
+
+        JSONArray programsArray = new JSONArray();
+        JSONObject program1 = new JSONObject();
+        program1.put("name", "Engineering");
+        program1.put("university", "Stanford");
+        program1.put("requiredGrade", 90);
+        program1.put("requiredCourses", new JSONArray());
+
+        JSONObject program2 = new JSONObject();
+        program2.put("name", "Law");
+        program2.put("university", "Stanford");
+        program2.put("requiredGrade", 85);
+        program2.put("requiredCourses", new JSONArray());
+
+        programsArray.put(program1);
+        programsArray.put(program2);
+
+        json.put("programs", programsArray);
+
+        University university = University.fromJson(json);
+
+        assertEquals("Stanford", university.getName());
+        assertEquals("California", university.getLocation());
+        assertEquals(6.5, university.getAdmissionRate());
+        assertEquals(2, university.getPrograms().size());
+        assertTrue(university.isThereProgram("Engineering"));
+        assertTrue(university.isThereProgram("Law"));
+    }
+
+    @Test
+    void testFromJsonWithNoPrograms() {
+        JSONObject json = new JSONObject();
+        json.put("name", "Princeton");
+        json.put("location", "New Jersey");
+        json.put("admissionRate", 5.8);
+        json.put("programs", new JSONArray());
+
+        University university = University.fromJson(json);
+
+        assertEquals("Princeton", university.getName());
+        assertEquals("New Jersey", university.getLocation());
+        assertEquals(5.8, university.getAdmissionRate());
+        assertTrue(university.getPrograms().isEmpty());
+    }
+
+    @Test
+    void testFromJsonWithoutProgramsKey() {
+        JSONObject json = new JSONObject();
+        json.put("name", "York");
+        json.put("location", "Toronto");
+        json.put("admissionRate", 80.0);
+
+        University university = University.fromJson(json);
+
+        assertEquals("York", university.getName());
+        assertEquals("Toronto", university.getLocation());
+        assertEquals(80.0, university.getAdmissionRate());
+        assertTrue(university.getPrograms().isEmpty());
+    }
+
+
+
+
 
 
 }
