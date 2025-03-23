@@ -41,6 +41,7 @@ public class ViewUniversitiesWindow extends JDialog {
             for (Program p : u.getPrograms()) {
                 sb.append("   - Program: ").append(p.getName()).append("\n");
             }
+            sb.append("Admission Rate: ").append(u.getAdmissionRate());
             sb.append("\n");
         }
         displayArea.setText(sb.toString());
