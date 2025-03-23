@@ -521,7 +521,7 @@ public class CollegeStudentApp {
     private void saveProgram() {
         try {
             jsonWriter.open();
-            jsonWriter.writeAppState(studentList, listofUniversities);  // ✅ Save entire app state
+            jsonWriter.writeAppState(studentList, listofUniversities);  
             jsonWriter.close();
             System.out.println("Saved data to " + JSON_STORE);
         } catch (FileNotFoundException e) {
