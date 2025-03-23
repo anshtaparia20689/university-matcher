@@ -78,5 +78,19 @@ public class StudentList implements Writable {
         }
         return jsonArray;
     }
+    
+    // MODIFIES: this
+// EFFECTS: Loads student data from a JSON object
+public void loadFromJson(JSONObject json) {
+    listofStudent.clear(); // Clear current list before loading
+    JSONArray studentsArray = json.getJSONArray("students");
+
+    for (int i = 0; i < studentsArray.length(); i++) {
+        JSONObject studentJson = studentsArray.getJSONObject(i);
+        Student student = Student.fromJson(studentJson);
+        listofStudent.add(student);
+    }
+}
+
 
 }
