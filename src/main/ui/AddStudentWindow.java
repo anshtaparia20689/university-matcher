@@ -56,25 +56,31 @@ public class AddStudentWindow extends JDialog {
     // EFFECTS: adds a new student and associates them with a university if selected
     private void handleAddStudent() {
         String studentName = studentNameField.getText();
-        String selectedUniName = (String) universitySelector.getSelectedItem();
-
+    
         if (!studentName.isEmpty()) {
             if (CollegeStudentAppUI.getStudentList().addStudent(studentName)) {
-                Student student = CollegeStudentAppUI.getStudentList().findStudentByName(studentName);
-                if (student != null && selectedUniName != null) {
-                    for (University uni : CollegeStudentAppUI.getuniversityList()) {
-                        if (uni.getName().equalsIgnoreCase(selectedUniName)) {
-                            student.addUniversity(uni);
-                            break;
-                        }
-                    }
-                }
-                JOptionPane.showMessageDialog(this, "Student added: " + studentName);
+                ImageIcon icon = new ImageIcon("assets/thumbsup.jpg");
+                Image scaled = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                ImageIcon scaledIcon = new ImageIcon(scaled);
+    
+                JOptionPane.showMessageDialog(this,
+                        "Student added: " + studentName,
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE,
+                        scaledIcon);
             } else {
-                JOptionPane.showMessageDialog(this, "Student already exists.");
+                ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
+                Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                ImageIcon scaledInvalidIcon = new ImageIcon(scaledInvalid);
+    
+                JOptionPane.showMessageDialog(this,
+                        "Student already exists: " + studentName,
+                        "Invalid Entry",
+                        JOptionPane.ERROR_MESSAGE,
+                        scaledInvalidIcon);
             }
         } else {
             JOptionPane.showMessageDialog(this, "Please enter a student name.");
         }
-    }
+    }    
 }
