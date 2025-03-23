@@ -30,7 +30,7 @@ public class AddUniversityWindow extends JDialog {
             String location = universityLocationField.getText();
             if (!name.isEmpty() && !location.isEmpty()) {
                 University university = new University(name, location);
-                new CollegeStudentAppUI(false).getuniversityList().add(university);
+                CollegeStudentAppUI.getuniversityList().add(university);
                 JOptionPane.showMessageDialog(this, "University added: " + name);
             } else {
                 JOptionPane.showMessageDialog(this, "Please fill in all fields.");

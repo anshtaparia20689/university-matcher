@@ -32,7 +32,7 @@ public class ViewDataWindow extends JDialog {
         topPanel.add(new JLabel("Select Student:"));
 
         studentSelector = new JComboBox<>();
-        for (Student s : new CollegeStudentAppUI(false).getStudentList().getStudentList()) {
+        for (Student s : CollegeStudentAppUI.getStudentList().getStudentList()) {
             studentSelector.addItem(s.getName());
         }
         topPanel.add(studentSelector);
@@ -60,7 +60,7 @@ public class ViewDataWindow extends JDialog {
 
     // EFFECTS: displays the selected student's information in the text area
     private void displayStudentInfo(String studentName) {
-        Student student = new CollegeStudentAppUI(false).getStudentList().findStudentByName(studentName);
+        Student student = CollegeStudentAppUI.getStudentList().findStudentByName(studentName);
         if (student == null) {
             displayArea.setText("Student not found.");
             return;

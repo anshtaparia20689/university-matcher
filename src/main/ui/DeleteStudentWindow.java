@@ -40,7 +40,7 @@ public class DeleteStudentWindow extends JDialog {
     // EFFECTS: deletes the student with the given name if they exist
     private void handleDeleteStudent() {
         String name = studentNameField.getText();
-        if (new CollegeStudentAppUI(false).getStudentList().removeStudent(name)) {
+        if (CollegeStudentAppUI.getStudentList().removeStudent(name)) {
             JOptionPane.showMessageDialog(this, "Student '" + name + "' removed successfully.");
         } else {
             JOptionPane.showMessageDialog(this, "Student not found.");

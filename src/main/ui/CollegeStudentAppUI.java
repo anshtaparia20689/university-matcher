@@ -30,11 +30,11 @@ public class CollegeStudentAppUI extends JFrame {
         setVisible(true);
     }
 
-    public List<University> getuniversityList() {
+    public static List<University> getuniversityList() {
         return universityList;
     }
 
-    public StudentList getStudentList() {
+    public static StudentList getStudentList() {
         return studentList; 
     }
 

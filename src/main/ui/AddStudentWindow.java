@@ -34,7 +34,7 @@ public class AddStudentWindow extends JDialog {
 
         add(new JLabel("Select University to Associate:"));
         universitySelector = new JComboBox<>();
-        for (University uni : new CollegeStudentAppUI(false).getuniversityList()) {
+        for (University uni : CollegeStudentAppUI.getuniversityList()) {
             universitySelector.addItem(uni.getName());
         }
         add(universitySelector);
@@ -59,10 +59,10 @@ public class AddStudentWindow extends JDialog {
         String selectedUniName = (String) universitySelector.getSelectedItem();
 
         if (!studentName.isEmpty()) {
-            if (new CollegeStudentAppUI(false).getStudentList().addStudent(studentName)) {
-                Student student = new CollegeStudentAppUI(false).getStudentList().findStudentByName(studentName);
+            if (CollegeStudentAppUI.getStudentList().addStudent(studentName)) {
+                Student student = CollegeStudentAppUI.getStudentList().findStudentByName(studentName);
                 if (student != null && selectedUniName != null) {
-                    for (University uni : new CollegeStudentAppUI(false).getuniversityList()) {
+                    for (University uni : CollegeStudentAppUI.getuniversityList()) {
                         if (uni.getName().equalsIgnoreCase(selectedUniName)) {
                             student.addUniversity(uni);
                             break;

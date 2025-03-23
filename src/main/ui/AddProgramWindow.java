@@ -70,7 +70,7 @@ public class AddProgramWindow extends JDialog {
 
     // EFFECTS: finds the university from the global list by name
     private University findUniversityByName(String name) {
-        for (University u : new CollegeStudentAppUI(false).getuniversityList()) {
+        for (University u : CollegeStudentAppUI.getuniversityList()) {
             if (u.getName().equalsIgnoreCase(name)) {
                 return u;
             }

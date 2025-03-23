@@ -72,7 +72,7 @@ public class EditStudentWindow extends JDialog {
         String extraName = extracurricularNameField.getText();
         String extraType = extracurricularTypeField.getText();
 
-        Student student = new CollegeStudentAppUI(false).getStudentList().findStudentByName(name);
+        Student student = CollegeStudentAppUI.getStudentList().findStudentByName(name);
         if (student != null) {
             try {
                 double grade = Double.parseDouble(newGradeField.getText());

@@ -35,7 +35,7 @@ public class ViewUniversitiesWindow extends JDialog {
     // EFFECTS: loads university and program data into the display area
     private void loadUniversities() {
         StringBuilder sb = new StringBuilder();
-        for (University u : new CollegeStudentAppUI(false).getuniversityList())        {
+        for (University u : CollegeStudentAppUI.getuniversityList())        {
             sb.append("University: ").append(u.getName())
               .append(" (Location: ").append(u.getLocation()).append(")\n");
             for (Program p : u.getPrograms()) {

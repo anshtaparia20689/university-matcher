@@ -82,9 +82,9 @@ public class EditUniversityWindow extends JDialog {
                         newUniversity.addProgram(p.getName());
                     }
         
-                    CollegeStudentAppUI ui = new CollegeStudentAppUI(false);
-                    ui.getuniversityList().remove(university);
-                    ui.getuniversityList().add(newUniversity);
+                    CollegeStudentAppUI.getuniversityList().remove(university);
+                    CollegeStudentAppUI.getuniversityList().add(newUniversity);
+
 
         
                     university = newUniversity; 
@@ -107,7 +107,7 @@ public class EditUniversityWindow extends JDialog {
     // REQUIRES: university must exist in the global list
     // EFFECTS: finds the university by name
     private University findUniversityByName(String name) {
-        for (University u : new CollegeStudentAppUI(false).getuniversityList()) {
+        for (University u : CollegeStudentAppUI.getuniversityList()) {
             if (u.getName().equalsIgnoreCase(name)) {
                 return u;
             }
