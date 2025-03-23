@@ -208,4 +208,23 @@ public class Student implements Writable {
         return jsonArray;
     }
 
+    // EFFECTS: Creates a Student object from a JSON object
+    public static Student fromJson(JSONObject json) {
+        Student student = new Student(json.getString("name"));
+
+        JSONArray coursesArray = json.getJSONArray("courses");
+        for (int i = 0; i < coursesArray.length(); i++) {
+            JSONObject courseJson = coursesArray.getJSONObject(i);
+            student.addCourse(courseJson.getString("subject"), courseJson.getDouble("grade"));
+        }
+
+        JSONArray extracurricularsArray = json.getJSONArray("extracurriculars");
+        for (int i = 0; i < extracurricularsArray.length(); i++) {
+            JSONObject extraJson = extracurricularsArray.getJSONObject(i);
+            student.addExtraCurricular(extraJson.getString("name"), extraJson.getString("type"));
+        }
+
+        return student;
+    }
+
 }

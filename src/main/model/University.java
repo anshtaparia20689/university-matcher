@@ -122,7 +122,21 @@ public class University implements Writable {
         return jsonArray;
     }
 
+    public static University fromJson(JSONObject json) {
+        University uni = new University(json.getString("name"), json.getString("location"));
+        uni.changeAdmissionRate(json.getDouble("admissionRate"));
     
-
+        if (json.has("programs")) {
+            JSONArray programsArray = json.getJSONArray("programs");
+            for (int i = 0; i < programsArray.length(); i++) {
+                JSONObject programJson = programsArray.getJSONObject(i);
+                Program program = Program.fromJson(programJson);
+                String programName = program.getName();
+                uni.addProgram(programName); 
+            }
+        }
+    
+        return uni;
+    }
     
 }
