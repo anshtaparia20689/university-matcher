@@ -54,13 +54,13 @@ public class ExtracurricularTest {
 
     @Test
     void testToJson() {
-    Extracurricular activity = new Extracurricular("Chess", "Academic");
-    activity.addHours(5);
-    JSONObject json = activity.toJson();
+        Extracurricular activity = new Extracurricular("Chess", "Academic");
+        activity.addHours(5);
+        JSONObject json = activity.toJson();
 
-    assertEquals("Chess", json.getString("name"));
-    assertEquals("Academic", json.getString("type"));
-    assertEquals(5, json.getInt("hours"));
-}
+        assertEquals("Chess", json.getString("name"));
+        assertEquals("Academic", json.getString("type"));
+        assertEquals(5, json.getInt("hours"));
+    }
 
 }

@@ -69,18 +69,22 @@ public class AddStudentWindow extends JDialog {
                         JOptionPane.INFORMATION_MESSAGE,
                         scaledIcon);
             } else {
-                ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
-                Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-                ImageIcon scaledInvalidIcon = new ImageIcon(scaledInvalid);
-    
-                JOptionPane.showMessageDialog(this,
-                        "Student already exists: " + studentName,
-                        "Invalid Entry",
-                        JOptionPane.ERROR_MESSAGE,
-                        scaledInvalidIcon);
+                getInvalidIcon(studentName);
             }
         } else {
             JOptionPane.showMessageDialog(this, "Please enter a student name.");
         }
+    }
+
+    private void getInvalidIcon(String studentName) {
+        ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
+        Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+        ImageIcon scaledInvalidIcon = new ImageIcon(scaledInvalid);
+   
+        JOptionPane.showMessageDialog(this,
+                "Student already exists: " + studentName,
+                "Invalid Entry",
+                JOptionPane.ERROR_MESSAGE,
+                scaledInvalidIcon);
     }    
 }

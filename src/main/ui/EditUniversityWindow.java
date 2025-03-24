@@ -1,4 +1,3 @@
-// Represents the window for editing a university’s admission rate and adding new programs
 package ui;
 
 import model.*;
@@ -6,6 +5,7 @@ import model.*;
 import javax.swing.*;
 import java.awt.*;
 
+// Represents the window for editing a university’s admission rate and adding new programs
 public class EditUniversityWindow extends JDialog {
 
     private JTextField universityNameField;       // field for entering the university name

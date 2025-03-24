@@ -57,10 +57,12 @@ public class CollegeStudentAppUI extends JFrame {
         add(makeStyledButton("View Universities and Programs", e -> new ViewUniversitiesWindow()));
         add(makeStyledButton("Save Data", e ->  { 
             saveStudentData();
-            JOptionPane.showMessageDialog(this, "Data Saved");}));
+            JOptionPane.showMessageDialog(this, "Data Saved");
+        }));
         add(makeStyledButton("Exit", e -> {
             JOptionPane.showMessageDialog(this, "Goodbye!");
-            dispose();}));
+            dispose();
+        }));
     }
 
     // EFFECTS: creates and returns a styled JButton with given text and action

@@ -21,26 +21,28 @@ public class Main {
             boolean startFresh = (choice == JOptionPane.YES_OPTION);
 
             if (startFresh) {
-                // Write empty JSON to file
-                String emptyJson = "{\n" +
-                        "  \"students\": [],\n" +
-                        "  \"courses\": [],\n" +
-                        "  \"universities\": [],\n" +
-                        "  \"programs\": [],\n" +
-                        "  \"extracurriculars\": []\n" +
-                        "}";
-
-                try (FileWriter writer = new FileWriter("CollegeStudentApp.json")) {
-                    writer.write(emptyJson);
-                    System.out.println("Reset CollegeStudentApp.json with empty structure.");
-                } catch (IOException e) {
-                    System.out.println("Failed to reset JSON file.");
-                    e.printStackTrace();
-                }
+                getEmptyJson();
             }
-
-            // Launch UI (load data if not starting fresh)
             new CollegeStudentAppUI(!startFresh);
         });
+    }
+
+    private static void getEmptyJson() {
+        String emptyJson = "{\n"
+                + "  \"students\": [],\n"
+                + "  \"courses\": [],\n"
+                + "  \"universities\": [],\n"
+                + "  \"programs\": [],\n"
+                + "  \"extracurriculars\": []\n"
+                + "}";
+
+
+        try (FileWriter writer = new FileWriter("CollegeStudentApp.json")) {
+            writer.write(emptyJson);
+            System.out.println("Reset CollegeStudentApp.json with empty structure.");
+        } catch (IOException e) {
+            System.out.println("Failed to reset JSON file.");
+            e.printStackTrace();
+        }
     }
 }

@@ -76,37 +76,37 @@ public class ProgramTest {
 
     @Test
     void testToJson() {
-    University university = new University("UBC", "Vancouver");
-    Program program = new Program("CS", university);
-    program.setRequirements(90.0);
-    program.setExtracurricularRequirement("Leadership");
+        University university = new University("UBC", "Vancouver");
+        Program program = new Program("CS", university);
+        program.setRequirements(90.0);
+        program.setExtracurricularRequirement("Leadership");
 
-    JSONObject json = program.toJson();
-    assertEquals("CS", json.getString("name"));
-    assertEquals(90.0, json.getDouble("requiredGrade"));
-    assertEquals("Leadership", json.getString("requiredActivityType"));
+        JSONObject json = program.toJson();
+        assertEquals("CS", json.getString("name"));
+        assertEquals(90.0, json.getDouble("requiredGrade"));
+        assertEquals("Leadership", json.getString("requiredActivityType"));
     }
 
     @Test
     void testCoursesToJson() {
-    Course course1 = new Course("Math");
-    course1.setGrade(90.0);
-    Course course2 = new Course("Physics");
-    course2.setGrade(85.5);
+        Course course1 = new Course("Math");
+        course1.setGrade(90.0);
+        Course course2 = new Course("Physics");
+        course2.setGrade(85.5);
 
-    program.setCourseRequirements(course1.getSubject());
-    program.setCourseRequirements(course2.getSubject());
+        program.setCourseRequirements(course1.getSubject());
+        program.setCourseRequirements(course2.getSubject());
 
-    JSONObject json = program.toJson();
-    JSONArray coursesArray = json.getJSONArray("requiredCourses");
+        JSONObject json = program.toJson();
+        JSONArray coursesArray = json.getJSONArray("requiredCourses");
 
-    assertEquals(2, coursesArray.length());
+        assertEquals(2, coursesArray.length());
 
-    JSONObject courseJson1 = coursesArray.getJSONObject(0);
-    assertEquals("Math", courseJson1.getString("subject"));
+        JSONObject courseJson1 = coursesArray.getJSONObject(0);
+        assertEquals("Math", courseJson1.getString("subject"));
 
-    JSONObject courseJson2 = coursesArray.getJSONObject(1);
-    assertEquals("Physics", courseJson2.getString("subject"));
+        JSONObject courseJson2 = coursesArray.getJSONObject(1);
+        assertEquals("Physics", courseJson2.getString("subject"));
     }
     
     @Test

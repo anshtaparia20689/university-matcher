@@ -19,16 +19,7 @@ public class AddUniversityWindow extends JDialog {
             if (!name.isEmpty() && !location.isEmpty()) {
                 for (University u : CollegeStudentAppUI.getuniversityList()) {
                     if (u.getName().equalsIgnoreCase(name)) {
-                        ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
-                        Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 80, Image.SCALE_SMOOTH);
-                        ImageIcon scaledInvalidIcon = new ImageIcon(scaledInvalid);
-            
-                        JOptionPane.showMessageDialog(this,
-                                "University already exists: " + name,
-                                "Invalid Entry",
-                                JOptionPane.ERROR_MESSAGE,
-                                scaledInvalidIcon);
-                        return;
+                        getScaledInvalidIcon(name);
                     }
                 }
             
@@ -39,16 +30,32 @@ public class AddUniversityWindow extends JDialog {
                 Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
                 ImageIcon scaledIcon = new ImageIcon(scaledImage);
             
-                JOptionPane.showMessageDialog(this,
-                        "University added: " + name,
-                        "Success",
-                        JOptionPane.INFORMATION_MESSAGE,
-                        scaledIcon);          
+                validIcon(name, scaledIcon);          
             } else {
                 JOptionPane.showMessageDialog(this, "Please fill in all fields.");
             }
         });
         getCloseButton(addUniversityButton);
+    }
+
+    private void validIcon(String name, ImageIcon scaledIcon) {
+        JOptionPane.showMessageDialog(this,
+                "University added: " + name,
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE,
+                scaledIcon);
+    }
+
+    private void getScaledInvalidIcon(String name) {
+        ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
+        Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 80, Image.SCALE_SMOOTH);
+        ImageIcon scaledInvalidIcon = new ImageIcon(scaledInvalid);
+         
+        JOptionPane.showMessageDialog(this,
+                "University already exists: " + name,
+                "Invalid Entry",
+                JOptionPane.ERROR_MESSAGE,
+                scaledInvalidIcon);
     }
 
     private void setUp() {

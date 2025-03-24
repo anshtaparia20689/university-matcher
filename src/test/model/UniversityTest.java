@@ -110,17 +110,18 @@ public class UniversityTest {
         assertEquals("Computer Science", programs.get(0).getName());
         assertEquals("Arts", programs.get(1).getName());
     }
+    
     @Test
     void testToJson() {
-    University university = new University("MIT", "Boston");
-    university.addProgram("AI");
+        University university = new University("MIT", "Boston");
+        university.addProgram("AI");
 
-    JSONObject json = university.toJson();
-    assertEquals("MIT", json.getString("name"));
-    assertEquals("Boston", json.getString("location"));
+        JSONObject json = university.toJson();
+        assertEquals("MIT", json.getString("name"));
+        assertEquals("Boston", json.getString("location"));
 
-    JSONArray programsArray = json.getJSONArray("programs");
-    assertEquals(1, programsArray.length());
+        JSONArray programsArray = json.getJSONArray("programs");
+        assertEquals(1, programsArray.length());
     }
 
     @Test
@@ -147,39 +148,33 @@ public class UniversityTest {
     }
 
     @Test
-    void testFromJsonWithPrograms() {
+    void testLoadFromJson() {
         JSONObject json = new JSONObject();
-        json.put("name", "Stanford");
-        json.put("location", "California");
-        json.put("admissionRate", 6.5);
+        JSONArray studentsArray = new JSONArray();
 
-        JSONArray programsArray = new JSONArray();
-        JSONObject program1 = new JSONObject();
-        program1.put("name", "Engineering");
-        program1.put("university", "Stanford");
-        program1.put("requiredGrade", 90);
-        program1.put("requiredCourses", new JSONArray());
+        JSONObject student1 = new JSONObject();
+        student1.put("name", "Alice");
+        student1.put("courses", new JSONArray().put(
+                new JSONObject().put("subject", "Math").put("grade", 90)));
+        student1.put("extracurriculars", new JSONArray());
 
-        JSONObject program2 = new JSONObject();
-        program2.put("name", "Law");
-        program2.put("university", "Stanford");
-        program2.put("requiredGrade", 85);
-        program2.put("requiredCourses", new JSONArray());
+        JSONObject student2 = new JSONObject();
+        student2.put("name", "Bob");
+        student2.put("courses", new JSONArray());
+        student2.put("extracurriculars", new JSONArray().put(
+                new JSONObject().put("name", "Debate Club").put("type", "Club")));
 
-        programsArray.put(program1);
-        programsArray.put(program2);
+        studentsArray.put(student1);
+        studentsArray.put(student2);
+        json.put("students", studentsArray);
 
-        json.put("programs", programsArray);
+        StudentList list = new StudentList();
+        list.loadFromJson(json);
 
-        University university = University.fromJson(json);
-
-        assertEquals("Stanford", university.getName());
-        assertEquals("California", university.getLocation());
-        assertEquals(6.5, university.getAdmissionRate());
-        assertEquals(2, university.getPrograms().size());
-        assertTrue(university.isThereProgram("Engineering"));
-        assertTrue(university.isThereProgram("Law"));
+        assertEquals(2, list.getStudentList().size());
+        assertEquals("Math", list.findStudentByName("Alice").getCourses().get(0).getSubject());
     }
+
 
     @Test
     void testFromJsonWithNoPrograms() {
@@ -213,8 +208,27 @@ public class UniversityTest {
     }
 
 
+    @Test
+    void testUniversityFromJsonWithPrograms() {
+        JSONObject json = new JSONObject();
+        json.put("name", "TestU");
+        json.put("location", "Nowhere");
+        json.put("admissionRate", 50);
 
+        JSONArray programArray = new JSONArray();
+        JSONObject progJson = new JSONObject();
+        progJson.put("name", "CS");
+        progJson.put("university", "TestU");
+        progJson.put("requiredGrade", 0);
+        progJson.put("requiredCourses", new JSONArray());
+        programArray.put(progJson);
 
+        json.put("programs", programArray);
 
+        University u = University.fromJson(json);
+        assertEquals("TestU", u.getName());
+        assertEquals(1, u.getPrograms().size());
+        assertEquals("CS", u.getPrograms().get(0).getName());
+    }
 
 }

@@ -46,6 +46,10 @@ public class ViewDataWindow extends JDialog {
         });
         topPanel.add(viewButton);
 
+        getScrollPane(topPanel);
+    }
+
+    private void getScrollPane(JPanel topPanel) {
         JButton closeButton = new JButton("Close");
         closeButton.addActionListener(e -> dispose());
         topPanel.add(closeButton);

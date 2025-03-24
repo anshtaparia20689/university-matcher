@@ -142,20 +142,20 @@ public class StudentTest {
     
     @Test
     void testToJson() {
-    Student student = new Student("David");
-    student.addCourse("Math", 92.0);
-    student.addExtraCurricular("Basketball", "Sports");
+        Student student = new Student("David");
+        student.addCourse("Math", 92.0);
+        student.addExtraCurricular("Basketball", "Sports");
 
-    JSONObject json = student.toJson();
-    assertEquals("David", json.getString("name"));
-    assertEquals(0.0, json.getDouble("grade"));
+        JSONObject json = student.toJson();
+        assertEquals("David", json.getString("name"));
+        assertEquals(0.0, json.getDouble("grade"));
 
-    JSONArray coursesArray = json.getJSONArray("courses");
-    assertEquals(1, coursesArray.length());
+        JSONArray coursesArray = json.getJSONArray("courses");
+        assertEquals(1, coursesArray.length());
 
-    JSONArray extracurricularsArray = json.getJSONArray("extracurriculars");
-    assertEquals(1, extracurricularsArray.length());
-}
+        JSONArray extracurricularsArray = json.getJSONArray("extracurriculars");
+        assertEquals(1, extracurricularsArray.length());
+    }
 
 }
 
