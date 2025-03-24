@@ -25,3 +25,14 @@ The primary users of this application will be college counselors, high school st
 - As a user, I want to be able to **load** data that has previously saved as soon as the application is opened.  
 
 
+## Instructions for End User
+– You can generate the first required action related to the user story "adding multiple Xs to a Y" by first adding a list of universities using the "Add Universities" button from the main menu.
+
+– You can generate the second required action related to the user story "adding multiple Xs to a Y" by selecting "Add Student and Their Universities" and associating students with the universities you created.
+
+– You can locate my visual component by observing the success or error image shown when adding a student or university — a thumbs-up image appears if valid, and an invalid icon if not.
+
+– You can save the state of my application by clicking "Save Data" from the main menu.
+
+– You can reload the state of my application by launching the program and selecting "Load Saved Data" when prompted.
+
