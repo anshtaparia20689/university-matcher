@@ -32,7 +32,7 @@ public class AddStudentWindow extends JDialog {
         studentNameField = new JTextField();
         add(studentNameField);
 
-        add(new JLabel("Select University to Associate:"));
+        add(new JLabel("Select University Interested:"));
         universitySelector = new JComboBox<>();
         for (University uni : CollegeStudentAppUI.getuniversityList()) {
             universitySelector.addItem(uni.getName());
@@ -52,13 +52,18 @@ public class AddStudentWindow extends JDialog {
         add(closeButton);
     }
 
-    // MODIFIES: studentList
+    // MODIFIES: this
     // EFFECTS: adds a new student and associates them with a university if selected
     private void handleAddStudent() {
         String studentName = studentNameField.getText();
+        String selectedUniName = (String) universitySelector.getSelectedItem();
     
         if (!studentName.isEmpty()) {
             if (CollegeStudentAppUI.getStudentList().addStudent(studentName)) {
+                Student student = CollegeStudentAppUI.getStudentList().findStudentByName(studentName);
+    
+                addUniversity(selectedUniName, student);
+    
                 ImageIcon icon = new ImageIcon("assets/thumbsup.jpg");
                 Image scaled = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
                 ImageIcon scaledIcon = new ImageIcon(scaled);
@@ -76,6 +81,18 @@ public class AddStudentWindow extends JDialog {
         }
     }
 
+    private void addUniversity(String selectedUniName, Student student) {
+        if (selectedUniName != null && student != null) {
+            for (University u : CollegeStudentAppUI.getuniversityList()) {
+                if (u.getName().equalsIgnoreCase(selectedUniName)) {
+                    student.addUniversity(u);
+                    break;
+                }
+            }
+        }
+    }
+    
+    
     private void getInvalidIcon(String studentName) {
         ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
         Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);

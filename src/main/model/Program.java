@@ -7,6 +7,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import persistence.Writable;
 
+// Represents a program that with the programName, its university, grade, activityType 
+// and courseRequirement 
 public class Program implements Writable {
 
     private String programName;

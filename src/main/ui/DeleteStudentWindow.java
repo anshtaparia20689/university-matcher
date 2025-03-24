@@ -36,7 +36,7 @@ public class DeleteStudentWindow extends JDialog {
         add(closeButton);
     }
 
-    // MODIFIES: studentList
+    // MODIFIES: this
     // EFFECTS: deletes the student with the given name if they exist
     private void handleDeleteStudent() {
         String name = studentNameField.getText();

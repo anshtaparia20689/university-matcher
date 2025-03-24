@@ -122,6 +122,7 @@ public class University implements Writable {
         return jsonArray;
     }
 
+    // EFFECTS: Creates a University from a JSONObject
     public static University fromJson(JSONObject json) {
         University uni = new University(json.getString("name"), json.getString("location"));
         uni.changeAdmissionRate(json.getDouble("admissionRate"));
