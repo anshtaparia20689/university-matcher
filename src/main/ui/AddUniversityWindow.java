@@ -17,11 +17,7 @@ public class AddUniversityWindow extends JDialog {
             String name = universityNameField.getText();
             String location = universityLocationField.getText();
             if (!name.isEmpty() && !location.isEmpty()) {
-                for (University u : CollegeStudentAppUI.getuniversityList()) {
-                    if (u.getName().equalsIgnoreCase(name)) {
-                        getScaledInvalidIcon(name);
-                    }
-                }
+                if (checkUniversitySame(name)) {
             
                 University university = new University(name, location);
                 CollegeStudentAppUI.getuniversityList().add(university);
@@ -30,7 +26,10 @@ public class AddUniversityWindow extends JDialog {
                 Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
                 ImageIcon scaledIcon = new ImageIcon(scaledImage);
             
-                validIcon(name, scaledIcon);          
+                validIcon(name, scaledIcon);
+                } else {
+                    getScaledInvalidIcon(name);
+                }          
             } else {
                 JOptionPane.showMessageDialog(this, "Please fill in all fields.");
             }
@@ -44,6 +43,15 @@ public class AddUniversityWindow extends JDialog {
                 "Success",
                 JOptionPane.INFORMATION_MESSAGE,
                 scaledIcon);
+    }
+    
+    private boolean checkUniversitySame(String universityName) {
+        for (University u : CollegeStudentAppUI.getuniversityList()) {
+            if (u.getName().equalsIgnoreCase(universityName)) {
+                return false; 
+            }
+        }
+        return true; 
     }
 
     private void getScaledInvalidIcon(String name) {

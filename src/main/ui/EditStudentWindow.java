@@ -12,7 +12,7 @@ public class EditStudentWindow extends JDialog {
     private JTextField newCourseField;             // field for entering a new course name
     private JTextField newGradeField;              // field for entering a new course grade
     private JTextField extracurricularNameField;   // field for entering a new extracurricular activity name
-    private JTextField extracurricularTypeField;   // field for entering a new extracurricular activity type
+    private JList<String> extracurricularTypeList; // field for entering a new extracurricular activity type
 
     // EFFECTS: constructs the Edit Student popup dialog and displays it
     public EditStudentWindow() {
@@ -30,7 +30,7 @@ public class EditStudentWindow extends JDialog {
 
     // MODIFIES: this
     // EFFECTS: sets up the student/course/extracurricular input fields
-    private void setupInputFields() {
+    public void setupInputFields() {
         add(new JLabel("Student Name:"));
         studentNameField = new JTextField();
         add(studentNameField);
@@ -48,13 +48,16 @@ public class EditStudentWindow extends JDialog {
         add(extracurricularNameField);
 
         add(new JLabel("Extracurricular Type:"));
-        extracurricularTypeField = new JTextField();
-        add(extracurricularTypeField);
+        String[] extracurricularTypes = {"Academic", "Sports", "Arts", "Volunteering", "Leadership"};
+        extracurricularTypeList = new JList<>(extracurricularTypes);
+        extracurricularTypeList.setVisibleRowCount(3);
+        JScrollPane scrollPane = new JScrollPane(extracurricularTypeList);
+        add(scrollPane);
     }
 
     // MODIFIES: this
     // EFFECTS: sets up the Update and Close buttons with their listeners
-    private void setupButtons() {
+    public void setupButtons() {
         JButton updateButton = new JButton("Update");
         updateButton.addActionListener(e -> handleUpdate());
         add(updateButton);
@@ -66,11 +69,11 @@ public class EditStudentWindow extends JDialog {
 
     // MODIFIES: this
     // EFFECTS: updates course and extracurricular data for the student if found
-    private void handleUpdate() {
+    public void handleUpdate() {
         String name = studentNameField.getText();
         String course = newCourseField.getText();
         String extraName = extracurricularNameField.getText();
-        String extraType = extracurricularTypeField.getText();
+        String extraType = extracurricularTypeList.getSelectedValue();
 
         Student student = CollegeStudentAppUI.getStudentList().findStudentByName(name);
         if (student != null) {
