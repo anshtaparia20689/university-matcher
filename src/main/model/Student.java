@@ -35,7 +35,8 @@ public class Student implements Writable {
         Extracurricular newExtracurricular = new Extracurricular(name, type); 
         if (newExtracurricular.isValidActivity()) {
             listofExtracurriculars.add(newExtracurricular);
-            EventLog.getInstance().logEvent(new Event("Extracurricular '" + name + "' (" + type + ") added to student '" + this.name + "'."));
+            EventLog.getInstance().logEvent(new Event("Extracurricular '" 
+                    + name + "' (" + type + ") added to student '" + this.name + "'."));
             return true; 
         }
         return false; 
@@ -46,7 +47,8 @@ public class Student implements Writable {
     public boolean addUniversity(University newUniversity) {
         if (!listofUniversities.contains(newUniversity)) {
             listofUniversities.add(newUniversity);
-            EventLog.getInstance().logEvent(new Event("University '" + newUniversity.getName() + "' added to student '" + name + "'."));
+            EventLog.getInstance().logEvent(new Event("University '" + newUniversity.getName() 
+                        + "' added to student '" + name + "'."));
             return true;
         }
         return false;
@@ -64,7 +66,8 @@ public class Student implements Writable {
         Course newCourse = new Course(subject);
         newCourse.setGrade(grade);
         listofCourses.add(newCourse);
-        EventLog.getInstance().logEvent(new Event("Course '" + subject + "' with grade " + grade + " added to student '" + name + "'."));
+        EventLog.getInstance().logEvent(new Event("Course '" + subject + "' with grade " 
+                    + grade + " added to student '" + name + "'."));
         return true;
     }
 

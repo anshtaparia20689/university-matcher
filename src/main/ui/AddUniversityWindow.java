@@ -19,14 +19,14 @@ public class AddUniversityWindow extends JDialog {
             if (!name.isEmpty() && !location.isEmpty()) {
                 if (checkUniversitySame(name)) {
             
-                University university = new University(name, location);
-                CollegeStudentAppUI.getuniversityList().add(university);
-            
-                ImageIcon originalIcon = new ImageIcon("assets/thumbsup.jpg");
-                Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-                ImageIcon scaledIcon = new ImageIcon(scaledImage);
-            
-                validIcon(name, scaledIcon);
+                    University university = new University(name, location);
+                    CollegeStudentAppUI.getuniversityList().add(university);
+                
+                    ImageIcon originalIcon = new ImageIcon("assets/thumbsup.jpg");
+                    Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                    ImageIcon scaledIcon = new ImageIcon(scaledImage);
+                
+                    validIcon(name, scaledIcon);
                 } else {
                     getScaledInvalidIcon(name);
                 }          

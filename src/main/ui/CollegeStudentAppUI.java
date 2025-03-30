@@ -65,12 +65,17 @@ public class CollegeStudentAppUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Data Saved");
         }));
         add(makeStyledButton("Exit", e -> {
-            for (Event event : EventLog.getInstance()) {
-                System.out.println(event.toString());
-            }
+            eventLog();
             JOptionPane.showMessageDialog(this, "Goodbye!");
             dispose();
         }));
+    }
+
+    // EFFECTS: prints out all of the EventLog in the terminal
+    private void eventLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
     }
 
     // EFFECTS: creates and returns a styled JButton with given text and action

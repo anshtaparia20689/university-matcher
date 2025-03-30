@@ -30,7 +30,7 @@ public class StudentList implements Writable {
         }
         Student newStudent = new Student(studentName);
         listofStudent.add(newStudent);
-        EventLog.getInstance().logEvent(new Event("Student " + studentName + "' was added."));
+        EventLog.getInstance().logEvent(new Event("Student " + studentName + " was added."));
         return true;
     }
     
@@ -43,7 +43,7 @@ public class StudentList implements Writable {
         for (Student student : listofStudent) {
             if (student.getName().equals(studentName)) {
                 listofStudent.remove(student);
-                EventLog.getInstance().logEvent(new Event("Student " + studentName + "' was removed"));
+                EventLog.getInstance().logEvent(new Event("Student " + studentName + " was removed"));
                 return true;
             }
         }
