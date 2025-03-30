@@ -78,6 +78,7 @@ public class Program implements Writable {
         return new ArrayList<>(courseRequirement);
     }
 
+    //EFFECTS: returns 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

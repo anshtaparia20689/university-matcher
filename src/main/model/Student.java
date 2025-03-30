@@ -34,7 +34,8 @@ public class Student implements Writable {
     public boolean addExtraCurricular(String name, String type) {
         Extracurricular newExtracurricular = new Extracurricular(name, type); 
         if (newExtracurricular.isValidActivity()) {
-            listofExtracurriculars.add(newExtracurricular); 
+            listofExtracurriculars.add(newExtracurricular);
+            EventLog.getInstance().logEvent(new Event("Extracurricular '" + name + "' (" + type + ") added to student '" + this.name + "'."));
             return true; 
         }
         return false; 
@@ -45,16 +46,7 @@ public class Student implements Writable {
     public boolean addUniversity(University newUniversity) {
         if (!listofUniversities.contains(newUniversity)) {
             listofUniversities.add(newUniversity);
-            return true;
-        }
-        return false;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: Deletes a university from the list
-    public boolean deleteUniversity(University deleteUniversity) {
-        if (listofUniversities.contains(deleteUniversity)) { 
-            listofUniversities.remove(deleteUniversity);
+            EventLog.getInstance().logEvent(new Event("University '" + newUniversity.getName() + "' added to student '" + name + "'."));
             return true;
         }
         return false;
@@ -72,19 +64,8 @@ public class Student implements Writable {
         Course newCourse = new Course(subject);
         newCourse.setGrade(grade);
         listofCourses.add(newCourse);
+        EventLog.getInstance().logEvent(new Event("Course '" + subject + "' with grade " + grade + " added to student '" + name + "'."));
         return true;
-    }
-
-    // MODIFIES: this 
-    // EFFECTS: Drops a course from the list of courses the student is taking
-    public boolean dropCourse(String droppedSubject) {
-        for (Course course : listofCourses) {
-            if (course.getSubject().equals(droppedSubject)) {
-                listofCourses.remove(course); 
-                return true; 
-            }
-        }
-        return false; 
     }
 
     // REQUIRES: newGrade > 0.0
@@ -112,38 +93,14 @@ public class Student implements Writable {
         return averageGrade;
     }
 
-    // REQUIRES: a valid program from the university
-    // EFFECTS: Returns a list of courses required for the given program that the student is missing
-    public List<Course> coursesRequired(Program program) {
-        List<Course> requiredCourses = program.getRequiredCourses();
-        List<Course> missingCourses = new ArrayList<>();
-    
-        for (Course requiredCourse : requiredCourses) {
-            boolean hasCourse = false;
-            for (Course studentCourse : listofCourses) {
-                if (studentCourse.getSubject().equals(requiredCourse.getSubject())) {
-                    hasCourse = true;
-                    break;
-                }
-            }
-            if (!hasCourse) {
-                missingCourses.add(requiredCourse);
-            }
-        }
-        return missingCourses;
-    }
-
-    // EFFECTS: Returns the student's name
     public String getName() {
         return name; 
     }
 
-    // EFFECTS: Returns the student's grade
     public double getGrade() {
         return grade;
     }
 
-    // EFFECTS: Returns the list of universities the student is interested in
     public List<University> getUniversities() {
         return listofUniversities; 
     }
@@ -183,7 +140,7 @@ public class Student implements Writable {
         return jsonArray;
     }
 
-// EFFECTS: returns courses as a JSON array
+    // EFFECTS: returns courses as a JSON array
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();
         for (Course c : listofCourses) {
