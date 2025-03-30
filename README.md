@@ -36,3 +36,20 @@ The primary users of this application will be college counselors, high school st
 
 – You can reload the state of my application by launching the program and selecting "Load Saved Data" when prompted.
 
+## Sample Event Log
+Sample Event Log: 
+
+Sun Mar 30 15:01:33 PDT 2025
+Student Ansh' was added.
+
+Sun Mar 30 15:01:33 PDT 2025
+University 'UBC' added to student 'Ansh'.
+
+Sun Mar 30 15:01:44 PDT 2025
+Course 'Math' with grade 89.0 added to student 'Ansh'.
+
+Sun Mar 30 15:01:44 PDT 2025
+Extracurricular 'Basketball' (Sports) added to student 'Ansh'.
+
+Sun Mar 30 15:01:51 PDT 2025
+Student Ansh' was removed
