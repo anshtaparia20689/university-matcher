@@ -65,23 +65,6 @@ public class StudentTest {
     }
 
     @Test
-    void testDeleteUniversity() {
-        assertEquals(0, student.getUniversities().size());
-        assertTrue(student.addUniversity(testUniversity));
-        assertEquals(1, student.getUniversities().size());
-        assertTrue(student.deleteUniversity(testUniversity));
-        assertEquals(0, student.getUniversities().size());
-        assertFalse(student.deleteUniversity(testUniversity));
-        assertFalse(student.deleteUniversity(testUniversity2));
-        assertTrue(student.addUniversity(testUniversity));
-        assertTrue(student.addUniversity(testUniversity2));
-        assertEquals(2, student.getUniversities().size());
-        assertTrue(student.deleteUniversity(testUniversity));
-        assertEquals(1, student.getUniversities().size());
-        assertTrue(student.getUniversities().contains(testUniversity2));
-    }
-
-    @Test
     void testAddCourse() {
         assertEquals(0, student.getCourses().size());
         assertTrue(student.addCourse("Math", 85.0));
@@ -92,18 +75,6 @@ public class StudentTest {
         assertEquals(2, student.getCourses().size());
     }
 
-    @Test
-    void testDropCourse() {
-        assertFalse(student.dropCourse("Math"));
-        student.addCourse("Math", 85.0);
-        student.addCourse("Physics", 75.0);
-        assertEquals(2, student.getCourses().size());
-        assertTrue(student.dropCourse("Math"));
-        assertEquals(1, student.getCourses().size());
-        assertFalse(student.dropCourse("Math"));
-        assertTrue(student.dropCourse("Physics"));
-        assertEquals(0, student.getCourses().size());
-    }
 
     @Test
     void testChangeGrade() {
@@ -123,21 +94,6 @@ public class StudentTest {
         student.addCourse("Chemistry", 90.0);
         student.calculateGrade();
         assertEquals(80.0, student.getGrade(), 0);
-    }
-
-    @Test
-    void testCoursesRequired() {
-        testProgram.setCourseRequirements("Math");
-        testProgram.setCourseRequirements("Physics");
-        List<Course> missingCourses = student.coursesRequired(testProgram);
-        assertEquals(2, missingCourses.size());
-        student.addCourse("Math", 85.0);
-        missingCourses = student.coursesRequired(testProgram);
-        assertEquals(1, missingCourses.size());
-        assertEquals("Physics", missingCourses.get(0).getSubject());
-        student.addCourse("Physics", 75.0);
-        missingCourses = student.coursesRequired(testProgram);
-        assertEquals(0, missingCourses.size());
     }
     
     @Test

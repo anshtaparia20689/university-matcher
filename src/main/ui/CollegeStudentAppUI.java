@@ -1,6 +1,7 @@
 package ui;
 
 import model.*;
+import model.Event;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -60,6 +61,9 @@ public class CollegeStudentAppUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Data Saved");
         }));
         add(makeStyledButton("Exit", e -> {
+            for (Event event : EventLog.getInstance()) {
+                System.out.println(event.toString());
+            }
             JOptionPane.showMessageDialog(this, "Goodbye!");
             dispose();
         }));
