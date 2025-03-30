@@ -36,7 +36,7 @@ The primary users of this application will be college counselors, high school st
 
 – You can reload the state of my application by launching the program and selecting "Load Saved Data" when prompted.
 
-## Sample Event Log
+## Phase 4: Task 2
 Sample Event Log: 
 
 Sun Mar 30 15:01:33 PDT 2025
@@ -55,4 +55,10 @@ Sun Mar 30 15:01:51 PDT 2025
 Student 'Ansh' was removed
 
 
-//
+## Phase 4: Task 3 
+
+Phase 4: Task 3 
+
+Looking at the UML class diagram and the overall design of the application, one area I would refactor is the structure of the UI classes. Many of the window classes in the ui package (such as AddStudentWindow, AddUniversityWindow, EditStudentWindow, etc). Share similar patterns: they create forms, gather user input and display results or confirmation dialogs. At the moment, each class currently handles these tasks independently, leading to a duplicated layout and setup logic. 
+
+If I had more time, I would create an abstract class or interface that defines shared behavior for setting up common UI components like buttons, labels and form fields. Window classes could then extend or implement this base class to reuse methods for layout and functionality. This would make the UI code cleaner, reduce duplication and improve consistency across windows. Additionally, it would easier to implement more windows if needed. 
