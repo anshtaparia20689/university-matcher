@@ -56,6 +56,7 @@ public class Extracurricular implements Writable {
         return hours; 
     }
 
+    // EFFECTS: Returns a JSON object containing this extracurricular's name, type, and hours.
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -64,5 +65,4 @@ public class Extracurricular implements Writable {
         json.put("hours", hours);
         return json;
     }      
-
 }

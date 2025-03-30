@@ -37,6 +37,7 @@ public class AddUniversityWindow extends JDialog {
         getCloseButton(addUniversityButton);
     }
 
+    // EFFECTS: Displays a popup with an image indicating the university was successfully added.
     private void validIcon(String name, ImageIcon scaledIcon) {
         JOptionPane.showMessageDialog(this,
                 "University added: " + name,
@@ -45,6 +46,8 @@ public class AddUniversityWindow extends JDialog {
                 scaledIcon);
     }
     
+    // EFFECTS: Returns false if a university with the same name already exists in the list
+    //          true otherwise
     private boolean checkUniversitySame(String universityName) {
         for (University u : CollegeStudentAppUI.getuniversityList()) {
             if (u.getName().equalsIgnoreCase(universityName)) {
@@ -54,6 +57,7 @@ public class AddUniversityWindow extends JDialog {
         return true; 
     }
 
+    // EFFECTS: Displays an error popup with a scaled image indicating the university already exists.
     private void getScaledInvalidIcon(String name) {
         ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
         Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 80, Image.SCALE_SMOOTH);
@@ -66,6 +70,9 @@ public class AddUniversityWindow extends JDialog {
                 scaledInvalidIcon);
     }
 
+    
+    // MODIFIES: this
+    // EFFECTS: Initializes the input fields and layout for the Add University window.
     private void setUp() {
         setTitle("Add University");
         setSize(400, 200);
@@ -81,7 +88,7 @@ public class AddUniversityWindow extends JDialog {
         add(universityLocationField);
     }
 
-    //EFFECTS: Ensures that it closes the window 
+    // EFFECTS: Ensures that it closes the window 
     private void getCloseButton(JButton addUniversityButton) {
         add(addUniversityButton);
 

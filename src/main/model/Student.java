@@ -116,7 +116,7 @@ public class Student implements Writable {
     }
 
 
-
+    // EFFECTS: returns a JsonObject that has a student and its attributes 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

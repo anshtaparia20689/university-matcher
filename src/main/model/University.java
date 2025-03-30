@@ -83,26 +83,23 @@ public class University implements Writable {
         return false;  
     }
 
-    // EFFECTS: Returns the name of the university.
     public String getName() {
         return name; 
     }
 
-    // EFFECTS: Returns the location of the university.
     public String getLocation() {
         return location;  
     }
 
-    // EFFECTS: Returns the list of programs offered by the university.
     public List<Program> getPrograms() {
         return new ArrayList<>(listOfPrograms);
     }
 
-    // EFFECTS: Returns the admission rate of the university.
     public double getAdmissionRate() {
         return admissionRate;
     }
 
+    // EFFECTS: returns a JsonObject that has a university and its attributes 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

@@ -49,6 +49,7 @@ public class ViewDataWindow extends JDialog {
         getScrollPane(topPanel);
     }
 
+    // EFFECTS: Adds a scrollable text area and a close button to the window layout.
     private void getScrollPane(JPanel topPanel) {
         JButton closeButton = new JButton("Close");
         closeButton.addActionListener(e -> dispose());

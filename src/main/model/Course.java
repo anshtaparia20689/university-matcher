@@ -36,6 +36,7 @@ public class Course implements Writable {
         return grade; 
     }
 
+    // EFFECTS: Returns a JSON object containing this course's subject and grade.
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

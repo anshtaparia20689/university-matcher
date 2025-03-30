@@ -10,6 +10,11 @@ import java.util.*;
 
 import org.json.JSONObject;
 
+/**
+ * Represents the console-based college student application interface (terminal)
+ * Allows users (college counselors) to manage students, universities, programs, courses,
+ * extracurriculars, and persist/load data from a JSON file.
+ */
 public class CollegeStudentApp {
     private static final String JSON_STORE = "./data/CollegeStudentApp.json"; //saves data to the CollegeStudentApp
     private StudentList studentList; // studentList holds all the students needed
@@ -107,7 +112,7 @@ public class CollegeStudentApp {
         getAddMoreUniversities(newStudent);
     }
 
-
+    // EFFECTS: Prompts the user to enter one or more universities and attempts to add each to the given student.
     private void getAddMoreUniversities(Student newStudent) {
         boolean addMoreUniversities = true;
         while (addMoreUniversities) {
@@ -157,7 +162,7 @@ public class CollegeStudentApp {
 
     }
 
-
+    // EFFECTS: provides choices to the user
     private void choices() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("1. Add Courses to a Student");
@@ -184,7 +189,7 @@ public class CollegeStudentApp {
         }
     }
 
-// EFFECTS: Prompts user for a student's name and returns the student if found.
+    // EFFECTS: Prompts user for a student's name and returns the student if found.
     private Student getStudentFromUser() {
         System.out.print("Enter the student's name: ");
         String studentName = scanner.nextLine();
@@ -348,7 +353,7 @@ public class CollegeStudentApp {
         }
     }
 
-
+    // EFFECTS: provides university choices to the user
     private void universityChoices() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("1. Add Program to a Specific University");

@@ -16,7 +16,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-// Represents the college student full UI App where it connects all the windows
+/**
+ * Represents the console-based college student application interface (UI)
+ * Allows users (college counselors) to manage students, universities, programs, courses,
+ * extracurriculars, and persist/load data from a JSON file.
+ */
 public class CollegeStudentAppUI extends JFrame {
 
     private static StudentList studentList = new StudentList();

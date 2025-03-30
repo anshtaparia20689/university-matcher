@@ -65,6 +65,7 @@ public class StudentList implements Writable {
         return new ArrayList<>(listofStudent);
     }
 
+    // EFFECTS: returns a JsonObject that has a studentList and its attributes 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

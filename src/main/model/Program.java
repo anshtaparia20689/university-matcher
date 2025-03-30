@@ -53,32 +53,27 @@ public class Program implements Writable {
         return true;
     }
 
-    // EFFECTS: Returns the name of the program.
     public String getName() {
         return programName;
     }
 
-    // EFFECTS: Returns the required grade for admission into the program.
     public double getRequiredGrade() {
         return grade;
     }
 
-    // EFFECTS: Returns the university that offers this program.
     public University getUniversity() {
         return university;
     }
 
-    // EFFECTS: Returns the required extracurricular activity type.
     public String getRequiredActivityType() {
         return activityType;
     }
 
-    // EFFECTS: Returns a list of courses required for this program.
     public List<Course> getRequiredCourses() {
         return new ArrayList<>(courseRequirement);
     }
 
-    //EFFECTS: returns 
+    //EFFECTS: returns a JsonObject that has a program and its attributes 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

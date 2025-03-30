@@ -4,6 +4,10 @@ import javax.swing.*;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * Represents the entry point for the College Student Application.
+ * Launches a dialog asking the user whether to start a new session or load previous data
+ */
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {

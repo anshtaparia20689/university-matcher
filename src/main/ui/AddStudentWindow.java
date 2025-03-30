@@ -81,6 +81,7 @@ public class AddStudentWindow extends JDialog {
         }
     }
 
+    // EFFECTS: Adds the selected university to the given student’s list of universities.
     private void addUniversity(String selectedUniName, Student student) {
         if (selectedUniName != null && student != null) {
             for (University u : CollegeStudentAppUI.getuniversityList()) {
@@ -92,7 +93,7 @@ public class AddStudentWindow extends JDialog {
         }
     }
     
-    
+    // EFFECTS: Displays an error popup with an image indicating the student already exists.
     private void getInvalidIcon(String studentName) {
         ImageIcon invalidIcon = new ImageIcon("assets/invalid.jpg");
         Image scaledInvalid = invalidIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
